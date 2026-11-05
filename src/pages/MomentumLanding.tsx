@@ -69,7 +69,13 @@ export default function MomentumLanding() {
     return s === "joined" || s === "invited";
   });
 
-  const availableCohorts = allCycles.filter(c => !membershipMap.has(c.id));
+  const now = new Date();
+  const curY = now.getFullYear();
+  const curM = now.getMonth() + 1; // 1-indexed month
+  const availableCohorts = allCycles
+    // only non-member cohorts whose month is current or in the future
+    .filter(c => !membershipMap.has(c.id) && (c.year > curY || (c.year === curY && c.month >= curM)))
+    .sort((a, b) => a.year - b.year || a.month - b.month); // closest months first
   const pendingCohorts = allCycles.filter(c => membershipMap.get(c.id) === "pending");
 
   return (
