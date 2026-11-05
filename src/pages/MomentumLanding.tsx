@@ -76,6 +76,28 @@ export default function MomentumLanding() {
     // only non-member cohorts whose month is current or in the future
     .filter(c => !membershipMap.has(c.id) && (c.year > curY || (c.year === curY && c.month >= curM)))
     .sort((a, b) => a.year - b.year || a.month - b.month); // closest months first
+  const upcomingCohort = availableCohorts[0] ?? null; // nearest upcoming → "Coming up"
+  const restAvailable = availableCohorts.slice(1);     // the rest → "Available to join"
+
+  const applyToCohort = async (c: { id: string; name: string }) => {
+    if (!user) return;
+    const { error } = await supabase
+      .from("accountability_cycle_members")
+      .insert({ cycle_id: c.id, user_id: user.id, email: user.email ?? "", status: "pending" });
+    if (error && !error.message.includes("duplicate") && !error.message.includes("unique")) return;
+    const { data: admins } = await supabase.from("user_roles").select("user_id").or("role.eq.admin,role.eq.owner");
+    if (admins?.length) {
+      await supabase.from("notifications").insert(
+        admins.map((a: { user_id: string }) => ({
+          user_id: a.user_id,
+          title: "New cohort application",
+          body: `${user.email?.split("@")[0]} applied to join the ${c.name} cohort`,
+          link: `/admin/momentum?cycle=${c.id}`,
+        }))
+      );
+    }
+    navigate(0); // refresh
+  };
   const pendingCohorts = allCycles.filter(c => membershipMap.get(c.id) === "pending");
 
   return (
@@ -147,12 +169,36 @@ export default function MomentumLanding() {
           </div>
         )}
 
+        {/* Coming up — nearest upcoming cohort (data-driven) */}
+        {upcomingCohort && (
+          <div style={{ marginBottom: 36 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "#9B8E84", marginBottom: 12 }}>Coming up</div>
+            <div style={{ background: "#fff", borderRadius: 14, border: "1px solid #F3D9C9", padding: "18px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, boxShadow: "0 1px 3px rgba(0,0,0,.04)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#EDE9FE", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Target size={18} style={{ color: "#7C3AED" }} />
+                </div>
+                <div>
+                  <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 500, color: "#1a1a1a" }}>{upcomingCohort.name}</div>
+                  <div style={{ fontSize: 13, color: "#9B8E84", marginTop: 2 }}>Four weeks · one goal</div>
+                </div>
+              </div>
+              <button
+                onClick={() => applyToCohort(upcomingCohort)}
+                style={{ background: "#E5602B", color: "#fff", border: "none", borderRadius: 999, padding: "8px 18px", fontSize: 13, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0 }}
+              >
+                Apply →
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Available to join */}
-        {availableCohorts.length > 0 && (
+        {restAvailable.length > 0 && (
           <div style={{ marginBottom: 36 }}>
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "#9B8E84", marginBottom: 12 }}>Available to join</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {availableCohorts.map(c => (
+              {restAvailable.map(c => (
                 <div key={c.id} style={{ background: "#fff", borderRadius: 14, border: "1px solid #EDE8E2", padding: "18px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#EDE9FE", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -164,25 +210,7 @@ export default function MomentumLanding() {
                     </div>
                   </div>
                   <button
-                    onClick={async () => {
-                      if (!user) return;
-                      const { error } = await supabase
-                        .from("accountability_cycle_members")
-                        .insert({ cycle_id: c.id, user_id: user.id, email: user.email ?? "", status: "pending" });
-                      if (error && !error.message.includes("duplicate") && !error.message.includes("unique")) return;
-                      const { data: admins } = await supabase.from("user_roles").select("user_id").or("role.eq.admin,role.eq.owner");
-                      if (admins?.length) {
-                        await supabase.from("notifications").insert(
-                          admins.map((a: { user_id: string }) => ({
-                            user_id: a.user_id,
-                            title: "New cohort application",
-                            body: `${user.email?.split("@")[0]} applied to join the ${c.name} cohort`,
-                            link: `/admin/momentum?cycle=${c.id}`,
-                          }))
-                        );
-                      }
-                      navigate(0); // refresh
-                    }}
+                    onClick={() => applyToCohort(c)}
                     style={{
                       background: "#E5602B", color: "#fff", border: "none", borderRadius: 999,
                       padding: "8px 18px", fontSize: 13, fontWeight: 500, cursor: "pointer",
