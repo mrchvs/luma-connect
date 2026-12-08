@@ -356,6 +356,9 @@ export default function Index() {
           <Link to="/legal" className="text-xs text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
             Legal Notice
           </Link>
+          <a href="https://elma-lab.co" target="_blank" rel="noopener" className="text-xs text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
+            Site by Elma Lab
+          </a>
         </div>
       </footer>
 
