@@ -10,12 +10,12 @@ import { Download, Users, Mail } from "lucide-react";
 import { format } from "date-fns";
 import { WORKSHOPS, workshopTitle } from "@/lib/workshops";
 
+// Unified shape covering both lead sources.
 interface Lead {
   id: string;
-  workshop_slug: string;
-  first_name: string;
-  last_name: string;
+  name: string;
   email: string;
+  source: string;
   created_at: string;
 }
 
@@ -24,18 +24,56 @@ const slugToSource = (slug: string) => {
   return w ? workshopTitle(w) : slug;
 };
 
+// Map the `applicants.source` enum to a friendly label.
+const applicantSourceLabel = (source: string | null) => {
+  switch (source) {
+    case "landing_hero":
+      return "Homepage — Join free";
+    default:
+      return source ? source.replace(/_/g, " ") : "Homepage";
+  }
+};
+
 export function AdminLeads() {
   const { toast } = useToast();
 
   const { data: leads, isLoading } = useQuery({
     queryKey: ["admin-leads"],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
-        .from("workshop_leads")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data as Lead[];
+      // Two capture paths feed the funnel:
+      //  - workshop_leads: gated workshop/resource pages (has names + workshop_slug)
+      //  - applicants: homepage "Join free" hero (email + source only, no name)
+      const [wl, ap] = await Promise.all([
+        (supabase as any)
+          .from("workshop_leads")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        (supabase as any)
+          .from("applicants")
+          .select("*")
+          .order("created_at", { ascending: false }),
+      ]);
+      if (wl.error) throw wl.error;
+      if (ap.error) throw ap.error;
+
+      const workshopLeads: Lead[] = (wl.data ?? []).map((l: any) => ({
+        id: `wl-${l.id}`,
+        name: [l.first_name, l.last_name].filter(Boolean).join(" ") || "—",
+        email: l.email,
+        source: slugToSource(l.workshop_slug),
+        created_at: l.created_at,
+      }));
+      const applicants: Lead[] = (ap.data ?? []).map((a: any) => ({
+        id: `ap-${a.id}`,
+        name: "—",
+        email: a.email,
+        source: applicantSourceLabel(a.source),
+        created_at: a.created_at,
+      }));
+
+      return [...workshopLeads, ...applicants].sort(
+        (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
     },
   });
 
@@ -45,12 +83,11 @@ export function AdminLeads() {
       return;
     }
     const csv = [
-      ["First Name", "Last Name", "Email", "Source", "Date"],
+      ["Name", "Email", "Source", "Date"],
       ...leads.map((l) => [
-        l.first_name,
-        l.last_name,
+        l.name,
         l.email,
-        slugToSource(l.workshop_slug),
+        l.source,
         format(new Date(l.created_at), "yyyy-MM-dd HH:mm"),
       ]),
     ]
@@ -112,9 +149,9 @@ export function AdminLeads() {
               <TableBody>
                 {leads.map((l) => (
                   <TableRow key={l.id}>
-                    <TableCell className="font-medium">{l.first_name} {l.last_name}</TableCell>
+                    <TableCell className="font-medium">{l.name}</TableCell>
                     <TableCell>{l.email}</TableCell>
-                    <TableCell><Badge variant="secondary">{slugToSource(l.workshop_slug)}</Badge></TableCell>
+                    <TableCell><Badge variant="secondary">{l.source}</Badge></TableCell>
                     <TableCell className="text-muted-foreground">
                       {format(new Date(l.created_at), "MMM d, yyyy 'at' h:mm a")}
                     </TableCell>
