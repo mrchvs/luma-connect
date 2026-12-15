@@ -408,6 +408,12 @@
     margin: 24px 0; padding: 26px 30px; border-radius: 28px; font-size: 17px; line-height: 1.65;
     background: hsl(var(--luma-lavender-light)); border: 1px solid hsl(var(--luma-ink) / .1);
   }
+  /* Lists inside the copy-and-paste prompt box keep real markers so the numbers survive copying. */
+  .guide-prose blockquote ul, .guide-prose blockquote ol { list-style-position: outside; margin: 0 0 6px; padding-left: 1.4em; }
+  .guide-prose blockquote ul { list-style-type: disc; }
+  .guide-prose blockquote ol { list-style-type: decimal; counter-reset: none; }
+  .guide-prose blockquote li { margin: 0 0 4px; padding: 0; }
+  .guide-prose blockquote li::before { content: none !important; }
   .guide-prose blockquote p { margin: 0 0 6px; }
   .guide-prose blockquote p:last-child { margin-bottom: 0; }
   .guide-prose hr { border: none; border-top: 1px solid hsl(var(--luma-ink) / .15); margin: 2.5em 0; }
