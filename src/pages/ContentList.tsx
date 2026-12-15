@@ -40,7 +40,7 @@ export default function ContentList({ section }: { section: SectionKey }) {
       <main>
         <header className={`${WRAP} pb-6 pt-10 md:pt-14`}>
           <p className={`lc-pill mb-6 px-4 py-2 text-sm ${dark ? "bg-luma-lavender-soft" : "bg-luma-lavender-light"}`}>{cfg.nav}</p>
-          <h1 className="lc-display mb-5 max-w-[900px] text-[clamp(40px,6vw,76px)] font-medium leading-none tracking-[-0.025em]">
+          <h1 className="lc-display mb-5 max-w-[900px] text-[clamp(36px,5vw,60px)] font-medium leading-none tracking-[-0.025em]">
             {words.join(" ")} <em className="text-primary">{lastWord}</em>
           </h1>
           <p className="m-0 max-w-[620px] text-xl text-luma-body">{cfg.intro}</p>

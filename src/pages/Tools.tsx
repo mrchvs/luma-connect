@@ -63,7 +63,7 @@ export default function Tools() {
         <section className={`${WRAP} flex flex-wrap items-center gap-12 pb-4 pt-10 md:pt-14`}>
           <div className="min-w-0 flex-[1_1_520px]">
             <p className="lc-pill mb-6 bg-luma-lavender-light px-4 py-2 text-sm">Free for women-led businesses</p>
-            <h1 className="lc-display mb-5 text-[clamp(38px,5.4vw,68px)] font-medium leading-[1.02] tracking-[-0.025em]">
+            <h1 className="lc-display mb-5 text-[clamp(34px,4.4vw,54px)] font-medium leading-[1.02] tracking-[-0.025em]">
               Less admin, more of the work <em className="text-primary">you started your business for.</em>
             </h1>
             <p className="m-0 max-w-[580px] text-xl text-luma-body">

@@ -95,7 +95,7 @@ export default function ContentDetail({ section }: { section: SectionKey }) {
           <Link to={cfg.path} className="lc-link lc-focus rounded-sm text-[15px] font-medium text-luma-coral-text">{cfg.back}</Link>
           <div className="max-w-[840px] pt-7">
             <p className="lc-pill mb-5 bg-luma-lavender-light px-3.5 py-1.5 text-[13px] text-luma-plum">{section === "guides" ? "Guide" : "Article"}</p>
-            <h1 className="lc-display mb-5 text-[clamp(34px,4.6vw,56px)] font-medium leading-[1.06]">
+            <h1 className="lc-display mb-5 text-[clamp(30px,3.8vw,46px)] font-medium leading-[1.06]">
               {head}
               {accent && <> <em className="text-primary">{accent}</em></>}
             </h1>
