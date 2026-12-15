@@ -1,35 +1,37 @@
 import { Link } from "react-router-dom";
 import { GuidesLayout, GUIDES_DISPLAY, formatDate } from "@/components/GuidesLayout";
-import { GUIDES, SITE_URL } from "@/lib/guides";
+import { CONTENT, SITE_URL } from "@/lib/content";
+import { SECTIONS, type SectionKey } from "@/lib/sections";
 import { useSeo } from "@/lib/seo";
 
-export default function Guides() {
+export default function ContentList({ section }: { section: SectionKey }) {
+  const cfg = SECTIONS[section];
+  const entries = CONTENT[section];
+
   useSeo({
-    title: "Guides for women founders | Luma Circle",
-    description: "Practical, step-by-step guides for women founders: templates, checklists and simple systems you can use in your own business this week.",
-    path: "/guides",
+    title: cfg.listTitle,
+    description: cfg.listDescription,
+    path: cfg.path,
     lang: "en",
-    noindex: GUIDES.length === 0,
-    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Luma Circle Guides", url: `${SITE_URL}/guides` },
+    noindex: entries.length === 0,
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: cfg.collectionName, url: `${SITE_URL}${cfg.path}` },
   });
 
   return (
     <GuidesLayout>
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "24px 28px 80px" }}>
         <h1 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 44, fontWeight: 500, color: "#2A241F", margin: "0 0 10px", lineHeight: 1.1 }}>
-          Guides for women founders
+          {cfg.h1}
         </h1>
-        <p style={{ fontSize: 17, color: "#4A4440", margin: "0 0 40px", maxWidth: 540, lineHeight: 1.6 }}>
-          Practical, step-by-step guides with templates and checklists you can use in your own business this week.
-        </p>
+        <p style={{ fontSize: 17, color: "#4A4440", margin: "0 0 40px", maxWidth: 540, lineHeight: 1.6 }}>{cfg.intro}</p>
 
-        {GUIDES.length === 0 && <p style={{ color: "#4A4440" }}>Our first guides are on their way.</p>}
+        {entries.length === 0 && <p style={{ color: "#4A4440" }}>{cfg.empty}</p>}
 
         <div style={{ display: "grid", gap: 20 }}>
-          {GUIDES.map((p) => (
+          {entries.map((p) => (
             <Link
               key={p.slug}
-              to={`/guides/${p.slug}`}
+              to={`${cfg.path}/${p.slug}`}
               style={{ display: "block", background: "#fff", borderRadius: 20, padding: "26px 28px", textDecoration: "none", boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)" }}
             >
               <div style={{ fontSize: 13, color: "#6B635C", marginBottom: 8 }}>
@@ -40,7 +42,7 @@ export default function Guides() {
                 {p.title}
               </h2>
               <p lang={p.lang} style={{ fontSize: 15, color: "#4A4440", margin: "0 0 12px", lineHeight: 1.6 }}>{p.description}</p>
-              <span style={{ color: "#E5602B", fontSize: 15, fontWeight: 500 }}>Read the guide →</span>
+              <span style={{ color: "#E5602B", fontSize: 15, fontWeight: 500 }}>{cfg.read}</span>
             </Link>
           ))}
         </div>
