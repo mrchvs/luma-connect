@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { GuidesLayout, GUIDES_DISPLAY } from "@/components/GuidesLayout";
+import { Check } from "lucide-react";
+import { GuidesLayout } from "@/components/GuidesLayout";
 import { useSeo } from "@/lib/seo";
 import { TOOLS, BUSINESS_TYPES, CURRENT_TOOLS } from "@/lib/tool-options";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
 
 const TITLE = "Free automation tools for women-led businesses | Luma Circle";
 const DESCRIPTION =
@@ -53,125 +52,134 @@ export default function Tools() {
     setStatus("success");
   };
 
+  const WRAP = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
+  const LABEL = "mb-2.5 block font-semibold";
+  const SUBTITLE = "mb-6 text-[13px] font-semibold uppercase tracking-[.14em] text-luma-plum";
+
   return (
     <GuidesLayout>
-      <main style={{ maxWidth: 820, margin: "0 auto", padding: "24px 28px 80px" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#E5602B", margin: "0 0 12px" }}>
-          Free for women-led businesses
-        </p>
-        <h1 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 44, fontWeight: 500, color: "#2A241F", margin: "0 0 14px", lineHeight: 1.1 }}>
-          Less admin, more of the work you started your business for.
-        </h1>
-        <p style={{ fontSize: 18, color: "#4A4440", margin: "0 0 36px", maxWidth: 620, lineHeight: 1.6 }}>
-          We are building simple automation tools for women running small businesses, and offering them for free. Tell us which one would give you your week back, and we will build that one first.
-        </p>
-
-        {status === "success" ? (
-          <div style={{ background: "#fff", borderRadius: 20, padding: "32px 28px" }}>
-            <h2 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 26, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>You're on the list.</h2>
-            <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.6, margin: 0 }}>
-              We will email you as soon as the first tool is ready to try. In the meantime, <Link to="/" style={{ color: "#E5602B" }}>join the Luma Circle community</Link>.
+      <main>
+        {/* HERO */}
+        <section className={`${WRAP} flex flex-wrap items-center gap-12 pb-4 pt-10 md:pt-14`}>
+          <div className="min-w-0 flex-[1_1_520px]">
+            <p className="lc-pill mb-6 bg-luma-lavender-light px-4 py-2 text-sm">Free for women-led businesses</p>
+            <h1 className="lc-display mb-5 text-[clamp(38px,5.4vw,68px)] font-medium leading-[1.02] tracking-[-0.025em]">
+              Less admin, more of the work <em className="text-primary">you started your business for.</em>
+            </h1>
+            <p className="m-0 max-w-[580px] text-xl text-luma-body">
+              We are building simple automation tools for women running small businesses, and offering them for free. Tell us which one would give you your week back, and we will build that one first.
             </p>
           </div>
-        ) : (
-          <form onSubmit={submit}>
-            <h2 style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#7C3AED", margin: "0 0 14px" }}>
-              Which would help you most? Pick one or more
-            </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, marginBottom: 28 }}>
-              {TOOLS.map((t) => {
-                const on = picked.includes(t.id);
-                return (
-                  <button
-                    type="button"
-                    key={t.id}
-                    onClick={() => toggle(t.id)}
-                    aria-pressed={on}
-                    style={{
-                      textAlign: "left", cursor: "pointer", background: "#fff", borderRadius: 18, padding: "20px 22px",
-                      border: on ? "2px solid #E5602B" : "2px solid transparent", boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)",
-                    }}
-                  >
-                    <div style={{ fontFamily: GUIDES_DISPLAY, fontSize: 20, fontWeight: 500, color: "#2A241F", marginBottom: 6 }}>{t.name}</div>
-                    <div style={{ fontSize: 14.5, color: "#4A4440", lineHeight: 1.5 }}>{t.text}</div>
-                  </button>
-                );
-              })}
+          <div aria-hidden="true" className="flex flex-[1_1_300px] justify-center">
+            <div className="relative aspect-square w-[min(100%,340px)]">
+              <div className="lc-anim absolute inset-0 animate-lc-spin rounded-full border border-dashed border-luma-ink opacity-20" />
+              <div className="absolute left-[10%] top-[10%] aspect-square w-[60%] rounded-full bg-luma-lavender-soft" />
+              <div className="absolute bottom-[8%] right-[6%] aspect-square w-[52%] rounded-full bg-luma-peach-accent mix-blend-multiply" />
+              <div className="lc-anim absolute left-0 top-[18%] animate-lc-float rounded-2xl bg-white px-4 py-2.5 text-[17px] shadow-lc-chip" style={{ fontFamily: "'Montreal Serial', serif", animationDuration: "5.5s" }}>Quote ready ✓</div>
+              <div className="lc-anim absolute bottom-[30%] right-0 animate-lc-float rounded-2xl bg-white px-4 py-2.5 text-[17px] shadow-lc-chip" style={{ fontFamily: "'Montreal Serial', serif", animationDuration: "6.5s", animationDelay: "-2s" }}>Reminder sent ✓</div>
             </div>
+          </div>
+        </section>
 
-            <div style={{ background: "#fff", borderRadius: 18, padding: "22px 24px", marginBottom: 28, boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)" }}>
-              <h2 style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#7C3AED", margin: "0 0 16px" }}>
-                Two quick questions so we build the right thing
-              </h2>
-
-              <label htmlFor="tools-business" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
-                1. What does your business do?
-              </label>
-              <select
-                id="tools-business" value={businessType} onChange={(e) => setBusinessType(e.target.value)}
-                style={{ width: "100%", maxWidth: 380, border: "none", outline: "none", background: "#EFE9DC", borderRadius: 999, padding: "12px 18px", fontSize: 15, color: "#2A241F", marginBottom: 22 }}
-              >
-                <option value="">Choose one…</option>
-                {BUSINESS_TYPES.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
-              </select>
-
-              <div style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, marginBottom: 8 }}>
-                2. Which tools do you use day to day? <span style={{ color: "#6B635C", fontWeight: 400 }}>(optional)</span>
-              </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 22 }}>
-                {CURRENT_TOOLS.map((t) => {
-                  const on = currentTools.includes(t.id);
+        <section className={`${WRAP} pb-6 pt-10`}>
+          {status === "success" ? (
+            <div className="rounded-[32px] border border-luma-ink/10 bg-white p-8 text-center shadow-lc md:p-12" role="status">
+              <h2 className="lc-display mb-2.5 text-4xl">You're on the list.</h2>
+              <p className="mx-auto m-0 max-w-[520px] text-luma-body">
+                We will email you as soon as the first tool is ready to try. In the meantime, <Link to="/" className="font-semibold text-luma-coral-text underline underline-offset-4">join the Luma Circle community</Link>.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={submit}>
+              <h2 className={`${SUBTITLE} !mb-5`}>Which would help you most? Pick one or more</h2>
+              <div className="mb-9 flex flex-wrap gap-5">
+                {TOOLS.map((t) => {
+                  const on = picked.includes(t.id);
                   return (
                     <button
-                      type="button" key={t.id} onClick={() => toggleCurrent(t.id)} aria-pressed={on}
-                      style={{
-                        cursor: "pointer", borderRadius: 999, padding: "8px 14px", fontSize: 13.5,
-                        background: on ? "#E5602B" : "#EFE9DC", color: on ? "#fff" : "#2A241F", border: "none",
-                      }}
+                      type="button"
+                      key={t.id}
+                      onClick={() => toggle(t.id)}
+                      aria-pressed={on}
+                      className={`lc-card lc-focus flex-[1_1_240px] cursor-pointer rounded-[28px] border p-7 text-left ${on ? "border-luma-coral bg-luma-peach" : "border-luma-ink/10 bg-white"}`}
                     >
-                      {t.label}
+                      <span aria-hidden="true" className={`mb-[18px] flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] ${on ? "border-luma-coral bg-luma-coral" : "border-luma-ink/30"}`}>
+                        {on && <Check className="h-4 w-4 text-luma-ink" strokeWidth={3} />}
+                      </span>
+                      <span className="lc-display mb-2 block text-2xl leading-[1.15]">{t.name}</span>
+                      <span className="block text-base leading-[1.55] text-luma-body">{t.text}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <label htmlFor="tools-pain" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
-                Which task would you most like off your plate? <span style={{ color: "#6B635C", fontWeight: 400 }}>(optional)</span>
-              </label>
-              <textarea
-                id="tools-pain" value={painPoint} onChange={(e) => setPainPoint(e.target.value)} maxLength={1000} rows={3}
-                placeholder="For example: I copy client details from emails into a spreadsheet every Monday."
-                style={{ width: "100%", border: "none", outline: "none", background: "#EFE9DC", borderRadius: 16, padding: "12px 16px", fontSize: 15, color: "#2A241F", resize: "vertical" }}
-              />
-            </div>
+              <div className="mb-9 rounded-[32px] border border-luma-ink/10 bg-white p-[clamp(24px,3.5vw,40px)] shadow-lc">
+                <h2 className={SUBTITLE}>Two quick questions so we build the right thing</h2>
 
-            <label htmlFor="tools-email" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
-              Where should we tell you when it is ready?
-            </label>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <input
-                id="tools-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbusiness.com" autoComplete="email"
-                style={{ flex: "1 1 260px", border: "none", outline: "none", background: "#fff", borderRadius: 999, padding: "14px 20px", fontSize: 15, color: "#2A241F" }}
-              />
-              <button
-                type="submit" disabled={status === "submitting"}
-                style={{ background: "#E5602B", color: "#fff", border: "none", borderRadius: 999, padding: "14px 28px", fontSize: 15, fontWeight: 500, cursor: "pointer" }}
-              >
-                {status === "submitting" ? "Sending…" : "Get early access"}
-              </button>
-            </div>
-            {status === "error" && <p role="alert" style={{ color: "#B42318", fontSize: 14, margin: "10px 0 0" }}>{error}</p>}
-            <p style={{ fontSize: 13, color: "#6B635C", margin: "12px 0 0" }}>
-              Free. No spam. See our <Link to="/privacy" style={{ color: "inherit" }}>privacy policy</Link>.
-            </p>
-          </form>
-        )}
+                <label htmlFor="tools-business" className={LABEL}>1. What does your business do?</label>
+                <select
+                  id="tools-business" value={businessType} onChange={(e) => setBusinessType(e.target.value)}
+                  className="lc-field lc-focus mb-7 w-full max-w-[400px]"
+                >
+                  <option value="">Choose one…</option>
+                  {BUSINESS_TYPES.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+                </select>
 
-        <section style={{ marginTop: 56, borderTop: "1px solid rgba(42,36,31,.15)", paddingTop: 28 }}>
-          <h2 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>Built by Elma Lab</h2>
-          <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.7, margin: 0, maxWidth: 640 }}>
-            These tools are developed by <a href="https://elma-lab.co/en" target="_blank" rel="noopener" style={{ color: "#E5602B" }}>Elma Lab</a>, an automation and AI agency for small businesses, founded by the same team behind Luma Circle. Every tool keeps a person in charge: nothing is sent without your approval.
-          </p>
+                <div id="tools-current-label" className="mb-3 font-semibold">
+                  2. Which tools do you use day to day? <span className="font-normal text-luma-muted">(optional)</span>
+                </div>
+                <div role="group" aria-labelledby="tools-current-label" className="mb-7 flex flex-wrap gap-2.5">
+                  {CURRENT_TOOLS.map((t) => {
+                    const on = currentTools.includes(t.id);
+                    return (
+                      <button
+                        type="button" key={t.id} onClick={() => toggleCurrent(t.id)} aria-pressed={on}
+                        className={`lc-focus min-h-[44px] cursor-pointer rounded-full border px-[18px] text-[15px] font-medium text-luma-ink ${on ? "border-luma-coral bg-luma-peach" : "border-luma-ink/20 bg-luma-cream"}`}
+                      >
+                        {t.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <label htmlFor="tools-pain" className={LABEL}>
+                  Which task would you most like off your plate? <span className="font-normal text-luma-muted">(optional)</span>
+                </label>
+                <textarea
+                  id="tools-pain" value={painPoint} onChange={(e) => setPainPoint(e.target.value)} maxLength={1000} rows={3}
+                  placeholder="For example: I copy client details from emails into a spreadsheet every Monday."
+                  className="lc-focus w-full resize-y rounded-[20px] border border-luma-ink/20 bg-luma-cream px-[18px] py-3.5 text-base text-luma-ink placeholder:text-luma-muted"
+                />
+              </div>
+
+              <label htmlFor="tools-email" className={LABEL}>Where should we tell you when it is ready?</label>
+              <div className="flex max-w-[620px] flex-wrap gap-3">
+                <input
+                  id="tools-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbusiness.com" autoComplete="email"
+                  className="lc-focus min-h-[54px] min-w-0 flex-[1_1_260px] rounded-full border border-luma-ink/20 bg-white px-[22px] text-base font-medium text-luma-ink placeholder:text-luma-muted"
+                />
+                <button type="submit" disabled={status === "submitting"} className="lc-btn lc-btn-coral lc-focus min-h-[54px] px-[30px]">
+                  {status === "submitting" ? "Sending…" : "Get early access"}
+                </button>
+              </div>
+              {status === "error" && <p role="alert" className="mt-3 text-[15px] text-[#B42318]">{error}</p>}
+              <p className="mt-3.5 text-sm text-luma-muted">
+                Free. No spam. See our <Link to="/privacy" className="underline underline-offset-4">privacy policy</Link>.
+              </p>
+            </form>
+          )}
+        </section>
+
+        <section className={`${WRAP} pb-24 pt-16`}>
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[40px] bg-luma-lavender-soft p-[clamp(28px,5vw,56px)]">
+            <div className="max-w-[680px] flex-[1_1_380px]">
+              <h2 className="lc-display mb-2.5 text-[clamp(26px,3vw,36px)] leading-[1.15]">Built by Elma Lab</h2>
+              <p className="m-0 text-luma-body">
+                These tools are developed by <a href="https://elma-lab.co/en" target="_blank" rel="noopener" className="font-semibold text-luma-coral-text underline underline-offset-4">Elma Lab</a>, an automation and AI agency for small businesses, founded by the same team behind Luma Circle. Every tool keeps a person in charge: nothing is sent without your approval.
+              </p>
+            </div>
+            <Link to="/" className="lc-btn lc-btn-dark lc-focus px-[30px] py-4">Join Luma Circle →</Link>
+          </div>
         </section>
       </main>
     </GuidesLayout>
