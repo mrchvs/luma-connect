@@ -57,7 +57,7 @@ const FOR_YOU = [
 ];
 
 const WRAP = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
-const H2 = "lc-display text-[clamp(34px,4.6vw,56px)] leading-[1.05]";
+const H2 = "lc-display text-[clamp(32px,4vw,46px)] leading-[1.08]";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -121,9 +121,9 @@ export default function Index() {
 
         {/* HERO */}
         <section className={`${WRAP} flex flex-wrap items-center gap-14 pb-24 pt-10 md:pt-14`}>
-          <div className="min-w-0 flex-[1_1_480px]">
+          <div className="min-w-0 flex-[1.4_1_480px]">
             <p className="lc-pill mb-7 bg-luma-lavender-light px-4 py-2 text-sm">A community for female solo founders</p>
-            <h1 className="lc-display text-[clamp(42px,6.4vw,84px)] font-medium leading-none tracking-[-0.025em]">
+            <h1 className="lc-display text-[clamp(38px,4.8vw,64px)] font-medium leading-none tracking-[-0.025em]">
               You're building solo.<br />
               You don't have to figure it out{" "}
               <em className="text-primary">alone.</em>
@@ -276,7 +276,7 @@ export default function Index() {
             <div aria-hidden="true" className="absolute -bottom-[110px] right-[120px] hidden h-[200px] w-[200px] rounded-full bg-luma-lavender opacity-60 lg:block" />
             <div className="relative max-w-[640px]">
               <p className="lc-pill mb-6 bg-luma-lavender px-4 py-2 text-sm text-luma-ink">Want to go deeper?</p>
-              <h2 className="lc-display mb-5 text-[clamp(36px,5vw,64px)] leading-[1.02]">Monday Momentum</h2>
+              <h2 className="lc-display mb-5 text-[clamp(34px,4vw,52px)] leading-[1.02]">Monday Momentum</h2>
               <p className="mb-7 text-[19px]">
                 When you're ready for structure, not just connection: four weeks, one goal, and a weekly live Monday session with a small group that holds you to it. Application-based.
               </p>
@@ -295,7 +295,7 @@ export default function Index() {
 
         {/* FINAL CTA */}
         <section className={`${WRAP} py-24 text-center md:py-28`}>
-          <h2 className="lc-display mb-4 text-[clamp(40px,6vw,80px)] leading-none tracking-[-0.025em]">
+          <h2 className="lc-display mb-4 text-[clamp(36px,5vw,60px)] leading-none tracking-[-0.025em]">
             Your circle is <em className="text-primary">waiting.</em>
           </h2>
           <p className="mx-auto mb-8 max-w-[460px] text-luma-body">
