@@ -1,23 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { parsePost, sortPosts, type BlogPost } from "../src/lib/blog-parse";
+import { parseGuide, sortGuides, type Guide } from "../src/lib/guide-parse";
 
 const SITE = "https://www.lumacircle.co";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Public pages worth listing in the sitemap (app pages behind login are left out).
-const STATIC_PAGES = ["/", "/momentum", "/workshops", "/tools", "/blog"];
+const STATIC_PAGES = ["/", "/momentum", "/workshops", "/tools", "/guides"];
 
-function loadPosts(root: string): BlogPost[] {
-  const dir = path.join(root, "src/content/blog");
+function loadPosts(root: string): Guide[] {
+  const dir = path.join(root, "src/content/guides");
   if (!fs.existsSync(dir)) return [];
   const posts = fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => parsePost(fs.readFileSync(path.join(dir, f), "utf8"), f))
+    .map((f) => parseGuide(fs.readFileSync(path.join(dir, f), "utf8"), f))
     .filter((p) => !p.draft);
-  return sortPosts(posts);
+  return sortGuides(posts);
 }
 
 /** Swaps the SEO tags of the built index.html and puts real content in #root. */
@@ -40,11 +40,11 @@ function render(template: string, o: { title: string; description: string; url: 
   return html.replace('<div id="root"></div>', `<div id="root">${o.body}</div>`);
 }
 
-export function blogPrerender(): Plugin {
+export function guidesPrerender(): Plugin {
   let root = process.cwd();
   let outDir = "dist";
   return {
-    name: "blog-prerender",
+    name: "guides-prerender",
     apply: "build",
     configResolved(cfg) {
       root = cfg.root;
@@ -64,18 +64,18 @@ export function blogPrerender(): Plugin {
 
       if (posts.length > 0) {
         const list = posts
-          .map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a><p>${esc(p.description)}</p></li>`)
+          .map((p) => `<li><a href="/guides/${p.slug}">${esc(p.title)}</a><p>${esc(p.description)}</p></li>`)
           .join("");
         write(
-          "blog",
+          "guides",
           render(template, {
-            title: "Blog | Luma Circle",
-            description: "Articles for women founders on accountability, community and building a business with the right support.",
-            url: `${SITE}/blog`,
+            title: "Guides for women founders | Luma Circle",
+            description: "Practical, step-by-step guides for women founders: templates, checklists and simple systems you can use in your own business this week.",
+            url: `${SITE}/guides`,
             lang: "en",
             type: "website",
-            jsonLd: { "@context": "https://schema.org", "@type": "Blog", name: "Luma Circle Blog", url: `${SITE}/blog` },
-            body: `<h1>The Luma Circle blog</h1><ul>${list}</ul>`,
+            jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Luma Circle Guides", url: `${SITE}/guides` },
+            body: `<h1>Guides for women founders</h1><ul>${list}</ul>`,
           }),
         );
       }
@@ -94,9 +94,9 @@ export function blogPrerender(): Plugin {
       );
 
       for (const p of posts) {
-        const url = `${SITE}/blog/${p.slug}`;
+        const url = `${SITE}/guides/${p.slug}`;
         write(
-          `blog/${p.slug}`,
+          `guides/${p.slug}`,
           render(template, {
             title: `${p.title} | Luma Circle`,
             description: p.description,
@@ -106,7 +106,7 @@ export function blogPrerender(): Plugin {
             image: p.image,
             jsonLd: {
               "@context": "https://schema.org",
-              "@type": "BlogPosting",
+              "@type": "Article",
               headline: p.title,
               description: p.description,
               datePublished: p.date,
@@ -122,8 +122,8 @@ export function blogPrerender(): Plugin {
       }
 
       const urls = [
-        ...STATIC_PAGES.filter((u) => u !== "/blog" || posts.length > 0).map((u) => ({ loc: `${SITE}${u === "/" ? "/" : u}` })),
-        ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.updated ?? p.date })),
+        ...STATIC_PAGES.filter((u) => u !== "/guides" || posts.length > 0).map((u) => ({ loc: `${SITE}${u === "/" ? "/" : u}` })),
+        ...posts.map((p) => ({ loc: `${SITE}/guides/${p.slug}`, lastmod: p.updated ?? p.date })),
       ];
       const xml =
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

@@ -1,6 +1,6 @@
 import { marked } from "marked";
 
-export interface BlogPost {
+export interface Guide {
   slug: string;
   title: string;
   description: string;
@@ -16,7 +16,7 @@ export interface BlogPost {
 const FM_RE = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
 /** Parses a markdown file with a simple `key: value` frontmatter block. */
-export function parsePost(raw: string, fileName: string): BlogPost {
+export function parseGuide(raw: string, fileName: string): Guide {
   const match = raw.match(FM_RE);
   const meta: Record<string, string> = {};
   if (match) {
@@ -45,6 +45,6 @@ export function parsePost(raw: string, fileName: string): BlogPost {
   };
 }
 
-export function sortPosts(posts: BlogPost[]): BlogPost[] {
+export function sortGuides(posts: Guide[]): Guide[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date));
 }

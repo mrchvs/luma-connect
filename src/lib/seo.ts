@@ -3,7 +3,7 @@ import { useEffect } from "react";
 interface SeoOptions {
   title: string;
   description: string;
-  path: string; // e.g. /blog/my-post
+  path: string; // e.g. /guides/my-post
   lang?: string;
   type?: "website" | "article";
   noindex?: boolean;
