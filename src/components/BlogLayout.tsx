@@ -26,6 +26,7 @@ export function BlogLayout({ children }: { children: React.ReactNode }) {
         <Link to="/"><Logo size="sm" /></Link>
         <nav style={{ display: "flex", gap: 20, fontSize: 14 }}>
           <Link to="/blog" style={{ color: "#2A241F", textDecoration: "none", fontWeight: 500 }}>Blog</Link>
+          <Link to="/tools" style={{ color: "#2A241F", textDecoration: "none" }}>Free tools</Link>
           <Link to="/workshops" style={{ color: "#2A241F", textDecoration: "none" }}>Workshops</Link>
         </nav>
       </header>
