@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.send-timeslot-notification]
 verify_jwt = true
+
+[functions.submit-tool-interest]
+verify_jwt = false
