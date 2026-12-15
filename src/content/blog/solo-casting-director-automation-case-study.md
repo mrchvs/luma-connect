@@ -4,7 +4,6 @@ description: "A real example of a solo founder who automated the admin around he
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
-draft: true
 ---
 
 Manon Sassy is an independent casting director in Paris. She casts models for advertising, magazines and fashion shows, and she works alone. About three or four castings a month, each one a project of its own.
