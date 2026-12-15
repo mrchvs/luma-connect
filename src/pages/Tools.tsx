@@ -15,6 +15,34 @@ const TOOLS = [
   { id: "booking_reminders", name: "Booking & reminders", text: "Appointments, suppliers and client reminders handled in one place." },
 ];
 
+// Keep these ids in sync with supabase/functions/submit-tool-interest/index.ts.
+const BUSINESS_TYPES = [
+  { id: "services", label: "Services or consulting" },
+  { id: "coaching", label: "Coaching or training" },
+  { id: "creative", label: "Creative or freelance work" },
+  { id: "shop", label: "Online shop or products" },
+  { id: "events", label: "Events or hospitality" },
+  { id: "wellness", label: "Health or wellness" },
+  { id: "other", label: "Something else" },
+];
+
+const CURRENT_TOOLS = [
+  { id: "google_workspace", label: "Gmail / Google Workspace" },
+  { id: "microsoft_365", label: "Outlook / Microsoft 365" },
+  { id: "spreadsheets", label: "Excel / Google Sheets" },
+  { id: "notion_airtable", label: "Notion / Airtable" },
+  { id: "slack", label: "Slack" },
+  { id: "whatsapp", label: "WhatsApp" },
+  { id: "accounting", label: "Accounting (QuickBooks, Xero…)" },
+  { id: "payments", label: "Payments (Stripe, PayPal…)" },
+  { id: "canva", label: "Canva" },
+  { id: "website", label: "Website / shop platform" },
+  { id: "crm", label: "A CRM (HubSpot…)" },
+  { id: "booking", label: "Booking (Calendly…)" },
+  { id: "paper", label: "Mostly paper or nothing" },
+  { id: "other", label: "Other" },
+];
+
 const TITLE = "Free automation tools for women-led businesses | Luma Circle";
 const DESCRIPTION =
   "Simple automation tools that take repetitive admin off your plate, free for women-led businesses. Tell us which one you need first. Built by Elma Lab.";
@@ -36,19 +64,24 @@ export default function Tools() {
   });
 
   const [picked, setPicked] = useState<string[]>([]);
+  const [businessType, setBusinessType] = useState("");
+  const [currentTools, setCurrentTools] = useState<string[]>([]);
+  const [painPoint, setPainPoint] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
 
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const toggleCurrent = (id: string) => setCurrentTools((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (picked.length === 0) { setStatus("error"); setError("Pick at least one tool."); return; }
+    if (!businessType) { setStatus("error"); setError("Tell us what kind of business you run."); return; }
     if (!EMAIL_RE.test(email.trim())) { setStatus("error"); setError("Please enter a valid email address."); return; }
     setStatus("submitting"); setError("");
-    const { error: fnError } = await supabase.functions.invoke("capture-applicant", {
-      body: { email: email.trim().toLowerCase(), source: `tools_${picked.join("+")}` },
+    const { error: fnError } = await supabase.functions.invoke("submit-tool-interest", {
+      body: { email: email.trim().toLowerCase(), tools: picked, businessType, currentTools, painPoint: painPoint.trim() },
     });
     if (fnError) { setStatus("error"); setError("Something went wrong. Please try again."); return; }
     setStatus("success");
@@ -98,6 +131,52 @@ export default function Tools() {
                   </button>
                 );
               })}
+            </div>
+
+            <div style={{ background: "#fff", borderRadius: 18, padding: "22px 24px", marginBottom: 28, boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)" }}>
+              <h2 style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#7C3AED", margin: "0 0 16px" }}>
+                Two quick questions so we build the right thing
+              </h2>
+
+              <label htmlFor="tools-business" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
+                1. What does your business do?
+              </label>
+              <select
+                id="tools-business" value={businessType} onChange={(e) => setBusinessType(e.target.value)}
+                style={{ width: "100%", maxWidth: 380, border: "none", outline: "none", background: "#EFE9DC", borderRadius: 999, padding: "12px 18px", fontSize: 15, color: "#2A241F", marginBottom: 22 }}
+              >
+                <option value="">Choose one…</option>
+                {BUSINESS_TYPES.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+              </select>
+
+              <div style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, marginBottom: 8 }}>
+                2. Which tools do you use day to day? <span style={{ color: "#6B635C", fontWeight: 400 }}>(optional)</span>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 22 }}>
+                {CURRENT_TOOLS.map((t) => {
+                  const on = currentTools.includes(t.id);
+                  return (
+                    <button
+                      type="button" key={t.id} onClick={() => toggleCurrent(t.id)} aria-pressed={on}
+                      style={{
+                        cursor: "pointer", borderRadius: 999, padding: "8px 14px", fontSize: 13.5,
+                        background: on ? "#E5602B" : "#EFE9DC", color: on ? "#fff" : "#2A241F", border: "none",
+                      }}
+                    >
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <label htmlFor="tools-pain" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
+                Which task would you most like off your plate? <span style={{ color: "#6B635C", fontWeight: 400 }}>(optional)</span>
+              </label>
+              <textarea
+                id="tools-pain" value={painPoint} onChange={(e) => setPainPoint(e.target.value)} maxLength={1000} rows={3}
+                placeholder="For example: I copy client details from emails into a spreadsheet every Monday."
+                style={{ width: "100%", border: "none", outline: "none", background: "#EFE9DC", borderRadius: 16, padding: "12px 16px", fontSize: 15, color: "#2A241F", resize: "vertical" }}
+              />
             </div>
 
             <label htmlFor="tools-email" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
