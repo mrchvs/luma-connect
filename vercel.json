@@ -1,14 +1,65 @@
 {
   "redirects": [
-    { "source": "/the-movement", "destination": "/momentum", "permanent": true },
-    { "source": "/mentors", "destination": "/", "permanent": true },
-    { "source": "/waitlist", "destination": "/auth?signup=1", "permanent": true },
-    { "source": "/application", "destination": "/auth?apply=1", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home-1", "destination": "/", "permanent": true },
-    { "source": "/thank-you-form-submission", "destination": "/", "permanent": true },
-    { "source": "/legal-notice", "destination": "/legal", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true }
+    {
+      "source": "/the-movement",
+      "destination": "/momentum",
+      "permanent": true
+    },
+    {
+      "source": "/mentors",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/waitlist",
+      "destination": "/auth?signup=1",
+      "permanent": true
+    },
+    {
+      "source": "/application",
+      "destination": "/auth?apply=1",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-form-submission",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/legal-notice",
+      "destination": "/legal",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/guides/:slug",
+      "permanent": true
+    }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

@@ -1,24 +1,24 @@
 import { Link, useParams } from "react-router-dom";
-import { BlogLayout, BLOG_DISPLAY, formatDate } from "@/components/BlogLayout";
-import { getPost, SITE_URL } from "@/lib/blog";
+import { GuidesLayout, GUIDES_DISPLAY, formatDate } from "@/components/GuidesLayout";
+import { getGuide, SITE_URL } from "@/lib/guides";
 import { useSeo } from "@/lib/seo";
 import NotFound from "./NotFound";
 
-export default function BlogPost() {
+export default function GuideDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const post = getPost(slug);
+  const post = getGuide(slug);
 
   useSeo({
     title: post ? `${post.title} | Luma Circle` : "Not found | Luma Circle",
     description: post?.description ?? "",
-    path: `/blog/${slug ?? ""}`,
+    path: `/guides/${slug ?? ""}`,
     lang: post?.lang,
     type: "article",
     noindex: !post || post.draft,
     image: post?.image,
     jsonLd: post && {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": "Article",
       headline: post.title,
       description: post.description,
       datePublished: post.date,
@@ -26,27 +26,27 @@ export default function BlogPost() {
       inLanguage: post.lang,
       author: { "@type": "Person", name: post.author },
       publisher: { "@type": "Organization", name: "Luma Circle", url: SITE_URL },
-      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+      mainEntityOfPage: `${SITE_URL}/guides/${post.slug}`,
     },
   });
 
   if (!post) return <NotFound />;
 
   return (
-    <BlogLayout>
+    <GuidesLayout>
       <article lang={post.lang} style={{ maxWidth: 720, margin: "0 auto", padding: "24px 28px 60px" }}>
-        <Link to="/blog" style={{ color: "#E5602B", fontSize: 14, textDecoration: "none" }}>← All articles</Link>
-        <h1 style={{ fontFamily: BLOG_DISPLAY, fontSize: 42, fontWeight: 500, color: "#2A241F", margin: "16px 0 12px", lineHeight: 1.15 }}>
+        <Link to="/guides" style={{ color: "#E5602B", fontSize: 14, textDecoration: "none" }}>← All guides</Link>
+        <h1 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 42, fontWeight: 500, color: "#2A241F", margin: "16px 0 12px", lineHeight: 1.15 }}>
           {post.title}
         </h1>
         <p style={{ fontSize: 14, color: "#6B635C", margin: "0 0 36px" }}>
           By {post.author} · <time dateTime={post.date}>{formatDate(post.date, post.lang)}</time>
           {post.draft && <strong style={{ color: "#E5602B" }}> · DRAFT (dev only)</strong>}
         </p>
-        <div className="blog-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="guide-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         <aside style={{ marginTop: 56, background: "#fff", borderRadius: 20, padding: "28px", textAlign: "center" }}>
-          <h2 lang="en" style={{ fontFamily: BLOG_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>
+          <h2 lang="en" style={{ fontFamily: GUIDES_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>
             Build with a circle of women who get it
           </h2>
           <p lang="en" style={{ fontSize: 15, color: "#4A4440", margin: "0 0 18px" }}>Join Luma Circle free. No application.</p>
@@ -55,6 +55,6 @@ export default function BlogPost() {
           </Link>
         </aside>
       </article>
-    </BlogLayout>
+    </GuidesLayout>
   );
 }

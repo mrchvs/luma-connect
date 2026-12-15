@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { BlogLayout, BLOG_DISPLAY } from "@/components/BlogLayout";
+import { GuidesLayout, GUIDES_DISPLAY } from "@/components/GuidesLayout";
 import { useSeo } from "@/lib/seo";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -55,12 +55,12 @@ export default function Tools() {
   };
 
   return (
-    <BlogLayout>
+    <GuidesLayout>
       <main style={{ maxWidth: 820, margin: "0 auto", padding: "24px 28px 80px" }}>
         <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#E5602B", margin: "0 0 12px" }}>
           Free for women-led businesses
         </p>
-        <h1 style={{ fontFamily: BLOG_DISPLAY, fontSize: 44, fontWeight: 500, color: "#2A241F", margin: "0 0 14px", lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 44, fontWeight: 500, color: "#2A241F", margin: "0 0 14px", lineHeight: 1.1 }}>
           Less admin, more of the work you started your business for.
         </h1>
         <p style={{ fontSize: 18, color: "#4A4440", margin: "0 0 36px", maxWidth: 620, lineHeight: 1.6 }}>
@@ -69,7 +69,7 @@ export default function Tools() {
 
         {status === "success" ? (
           <div style={{ background: "#fff", borderRadius: 20, padding: "32px 28px" }}>
-            <h2 style={{ fontFamily: BLOG_DISPLAY, fontSize: 26, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>You're on the list.</h2>
+            <h2 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 26, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>You're on the list.</h2>
             <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.6, margin: 0 }}>
               We will email you as soon as the first tool is ready to try. In the meantime, <Link to="/" style={{ color: "#E5602B" }}>join the Luma Circle community</Link>.
             </p>
@@ -93,7 +93,7 @@ export default function Tools() {
                       border: on ? "2px solid #E5602B" : "2px solid transparent", boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)",
                     }}
                   >
-                    <div style={{ fontFamily: BLOG_DISPLAY, fontSize: 20, fontWeight: 500, color: "#2A241F", marginBottom: 6 }}>{t.name}</div>
+                    <div style={{ fontFamily: GUIDES_DISPLAY, fontSize: 20, fontWeight: 500, color: "#2A241F", marginBottom: 6 }}>{t.name}</div>
                     <div style={{ fontSize: 14.5, color: "#4A4440", lineHeight: 1.5 }}>{t.text}</div>
                   </button>
                 );
@@ -123,12 +123,12 @@ export default function Tools() {
         )}
 
         <section style={{ marginTop: 56, borderTop: "1px solid rgba(42,36,31,.15)", paddingTop: 28 }}>
-          <h2 style={{ fontFamily: BLOG_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>Built by Elma Lab</h2>
+          <h2 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>Built by Elma Lab</h2>
           <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.7, margin: 0, maxWidth: 640 }}>
             These tools are developed by <a href="https://elma-lab.co/en" target="_blank" rel="noopener" style={{ color: "#E5602B" }}>Elma Lab</a>, an automation and AI agency for small businesses, founded by the same team behind Luma Circle. Every tool keeps a person in charge: nothing is sent without your approval.
           </p>
         </section>
       </main>
-    </BlogLayout>
+    </GuidesLayout>
   );
 }
