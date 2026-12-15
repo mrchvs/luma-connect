@@ -4,7 +4,6 @@ description: "Set up one booking path, a reminder schedule and a checklist for s
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
-draft: true
 ---
 
 "Does Thursday work for you?" "Thursday is bad, how about Friday afternoon?" "Friday is fine, but not before three."
