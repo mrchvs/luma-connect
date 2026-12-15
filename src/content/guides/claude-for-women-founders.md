@@ -1,61 +1,111 @@
 ---
-title: "What Claude really changes for a founder (and what it doesn't)"
-description: "How a founder uses Claude day to day: what she hands over, what she keeps for herself, and where to start with AI in a small business."
+title: "How to automate a repetitive task in your business with Claude: a step-by-step guide for founders"
+description: "A practical guide to pick one repetitive task, brief Claude, build a first version and keep yourself in charge. Includes a copy-and-paste prompt and a checklist."
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
 ---
 
-When you found a company, you spend more time reading, sorting, drafting and chasing than doing the work you started it for. That's true for me with Luma. It's just as true for the freelancers and small businesses I work with through Elma Lab.
+Most founders lose hours every week to the same small tasks: sorting emails, writing the same reply, following up, copying details from one tool to another. None of it is hard. All of it adds up.
 
-So yes, I use Claude. Here is how, and above all where I draw the line.
+I run Luma Circle and, with my co-founder Elsa, Elma Lab, an agency that automates this kind of work for small businesses. I used Claude to build the whole backend of the Luma platform: the resources library, the applicant review, and the platform behind Monday Momentum, our four-week programme for women founders. One example from a normal day: when a new applicant comes in, I get a Slack notification with her details, and I decide whether she joins. Claude built the plumbing. The decision stays mine.
 
-## 1. I hand over the preparation, not the decision
+That is the method in this guide. You do not need to be technical, and you do not need a big project. You need one task, a clear brief and a person in charge, which is you.
 
-Claude reads fast, summarises, sorts and produces a first draft. What it doesn't do is decide for me. A draft reply, meeting notes, a summary: I always read it before anything goes out. It's the same rule we apply at Elma Lab: AI prepares, a human validates before anything is sent.
+## What this guide gives you
 
-## 2. Understand before you automate
+- A way to choose the right first task
+- A simple map to describe it before you build anything
+- A prompt you can copy and adapt
+- A safe way to test it and switch it on
+- A checklist at the end
 
-My background as an engineering consultant taught me one thing: projects rarely fail for technical reasons. They fail because nobody understood how the business really works, or because the team wasn't involved. An AI tool, however good, won't fix a blurry process. It will speed it up.
+## Step 1: Pick one task, not a project
 
-That's why Elma Lab always starts with an audit: map what actually happens, then decide what to automate first. Claude comes in afterwards, on specific tasks.
-
-## 3. What it looks like in practice
-
-The clearest example is Luma itself. I used Claude to build the whole backend of the platform: the resources library, the applicant review flow, and the platform behind Monday Momentum, our four-week programme for women founders.
-
-Here is what that means on a normal day. When a new applicant comes in, I get a Slack notification with her details. I read her profile, and I decide whether she joins. Claude built the plumbing that gets her information in front of me. The decision, who we welcome into the circle, stays mine, because that is the part that protects what makes Luma worth joining.
-
-That is the point of the whole article. Claude let me build a real product, quickly, as a founder who needed it to exist. It did not replace my judgement about the people in it.
-
-The same logic is what we bring to other business owners at Elma Lab.
-
-## 4. What we automate for other businesses
-
-Most small business owners don't need a futuristic AI project. They need the admin that eats their week to stop. Here is what that looks like in practice.
-
-**An independent casting director.** Every casting ended with a client presentation that took 4 to 5 hours to put together. Now, when she enters a client brief, the emails to the model agencies are drafted for her. One page per casting gathers the models she picked, their agencies and links. The presentation is generated from her selection, and the confirmation email to the agency is pre-written once the client chooses. She still chooses the models herself. She reports presentations that now take 15 minutes at most, and about 3 to 4 hours back every week.
-
-**A commercial cleaning company.** Quote requests arrived through a website form, then took about 3 hours of back-and-forth to qualify and price, by the team's own count. Now each request is imported automatically with its attachments, qualified against simple rules (type of service, surface, frequency), and priced in one place. One click generates the proposal from a template matched to the type of premises. A person reviews and sends it. Elma Lab estimates 15 to 30 minutes per quote.
-
-**An events caterer (in progress).** Each sale went through 8 different tools, with statuses tracked by hand and no automatic reminders. We are building a single record per event, from the first request to the quote: emails imported into it, a first quote prepared from their catalogue, automatic reminders and calendar sync. Nothing goes out without a person checking it.
-
-**The one most people ask about first: the shared inbox.** Sorting incoming emails by type (quote, billing, complaint, application), flagging what is urgent, pulling out order numbers and amounts, spotting missing information, and drafting a reply from your own standard answers. You read it and you press send.
-
-The pattern is always the same: repetitive, rule-based work moves to the machine, and every decision that carries a risk stays with a person.
-
-## 5. Two of us share this view
-
-Luma and Elma Lab rest on the same belief: women who build businesses do better when they are surrounded by the right people, and when they choose tools that adapt to the way they work, not the other way round. Elsa, my co-founder at Elma Lab, shares that vision, and it's this duo that gives coherence to what we build.
-
-## 6. Where to start
-
-Three questions are enough:
+Do not start with "automate my business". Start with a single task and answer three questions:
 
 1. Which repetitive task costs you the most time each week?
-2. Who needs to validate the result before it goes out?
-3. Can your current tools talk to each other, or do you have to replace everything? (Almost always: no, you just need to connect them.)
+2. Is it rule-based, meaning you do roughly the same thing each time?
+3. What is the worst that can happen if it goes wrong? (If the answer is "a lost client" or "a legal problem", keep a person on the final step.)
 
-If you'd rather build it yourself, those three questions are a good way to pick your first task. And if you recognise your own week in the examples above, Elma Lab offers a free discovery call with no commitment. If it isn't the right time, they'll tell you honestly.
+Good first tasks: triaging a shared inbox, drafting replies from your standard answers, preparing a quote from a request, following up on unpaid invoices, summarising meeting notes into a to-do list.
 
-**→ [Discover Elma Lab](https://elma-lab.co/en)**
+Bad first tasks: anything that spends money, deletes data, or sends messages with no review.
+
+## Step 2: Map the task on one page
+
+Before you open Claude, write down five things:
+
+- **Trigger:** what starts the task? (An email arrives, a form is submitted, an invoice passes its due date.)
+- **Input:** what information do you look at?
+- **Steps:** what do you do, in order?
+- **Decision:** where do you use your judgement?
+- **Output:** what is the result, and where does it go?
+
+Mark the decision in bold. That is the step you keep. In my applicant example, the trigger is a new application, the input is her profile, the output is a Slack message, and the decision is whether she joins.
+
+## Step 3: Write the brief
+
+Claude works best when you treat it like a new team member on day one. Give it the context, the task, the rules and the format. Here is a prompt you can copy and fill in:
+
+> I run [type of business] for [type of customer]. I'm automating this task: [name the task].
+>
+> **What triggers it:** [trigger]
+> **What I look at:** [input]
+> **What I do today, step by step:** [steps]
+> **Where I use judgement:** [decision]. Do not make this decision for me. Prepare what I need to make it quickly.
+> **Rules:** [your standard answers, prices, tone, things you never say]
+> **Output:** [format, for example a draft email under 120 words, or a table with these columns]
+>
+> Before you start, ask me any questions you need answered. Then propose the simplest first version and tell me what you would leave out.
+
+The last paragraph matters. Asking for questions first, and for the simplest version, stops you from building something larger than you need.
+
+## Step 4: Build the smallest version
+
+Ask Claude to build only the first step: for example, "draft a reply to this email", not "run my whole inbox". If you are comfortable with no-code tools, you can connect it to the tools you already use. If you are not, ask Claude to explain each piece in plain language and to tell you exactly what to click or paste. If the task needs a small custom tool, Claude can write the code and explain how to run it.
+
+Two rules at this stage:
+
+- **Use real examples.** Take ten real past cases and run them through. Compare the results with what you actually did.
+- **Protect your clients' data.** Check the privacy settings of the tools you use before you put customer information in them, and leave out what the task does not need.
+
+## Step 5: Put yourself in the loop
+
+For every task that touches a customer, add an approval step. The simplest version is a message to yourself, by email or Slack, with the draft and two choices: approve or change.
+
+Nothing goes out without your yes. After a few weeks, once you have seen it right many times, you can decide to let the lowest-risk cases go through on their own. Many founders choose never to.
+
+## Step 6: Run it in parallel, then measure
+
+For two weeks, keep doing the task as before and compare. Then answer:
+
+- How many cases did it get right with no edits?
+- Where did it go wrong, and what rule would have prevented it? Add that rule to the brief.
+- How much time did it save, per week?
+
+Only then switch to using its output. When it works, move on to the next task. Do not rush.
+
+## Checklist
+
+- [ ] One repetitive, rule-based task chosen
+- [ ] Trigger, input, steps, decision and output written down
+- [ ] Brief written, with rules and format
+- [ ] First version tested on ten real past cases
+- [ ] Customer data checked and minimised
+- [ ] An approval step before anything is sent
+- [ ] Two weeks in parallel, time saved measured
+
+## Real examples from small businesses
+
+These are tasks we have automated at Elma Lab, with a person approving the result:
+
+- **An independent casting director** now gets her client presentations prepared in about 15 minutes instead of 4 to 5 hours, according to her. She still chooses the models herself.
+- **A commercial cleaning company** has its quote requests imported, qualified against simple rules and priced in one place. A person reviews each quote before it is sent.
+- **An events caterer** is getting one record per event, with emails imported and a first quote prepared from their catalogue. Everything is reviewed before it goes out.
+
+## If you would rather have it built for you
+
+You can follow this guide on your own. If you would rather skip the build, Elma Lab offers a free discovery call, with no commitment, and will tell you honestly if it is not the right time. [Discover Elma Lab](https://elma-lab.co/en).
+
+We are also building a few simple automation tools, free for women-led businesses. [Tell us which one would help you most](/tools) and we will build that one first.
