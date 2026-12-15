@@ -12,6 +12,7 @@ import { AdminAsks } from "@/components/AdminAsks";
 import { AdminMomentumGroups } from "@/components/AdminMomentumGroups";
 import { AdminResources } from "@/components/AdminResources";
 import { AdminLeads } from "@/components/AdminLeads";
+import { AdminToolRequests } from "@/components/AdminToolRequests";
 import { AdminFeedback } from "@/components/AdminFeedback";
 
 export default function Admin() {
@@ -68,6 +69,14 @@ export default function Admin() {
       break;
     case "leads":
       content = <AdminLeads />;
+      break;
+    case "tool-requests":
+      content = (
+        <>
+          <AdminSectionHeader eyebrow="Growth" title="Tool requests" subtitle="What women-led businesses want automated, from the /tools page." />
+          <AdminToolRequests />
+        </>
+      );
       break;
     case "feedback":
       content = (
