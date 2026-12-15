@@ -24,6 +24,8 @@ import Privacy from "./pages/Privacy";
 import Legal from "./pages/Legal";
 import Workshops from "./pages/Workshops";
 import Workshop from "./pages/Workshop";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import { FeedbackWidget } from "./components/FeedbackWidget";
 
@@ -77,6 +79,8 @@ const App = () => (
             <Route path="/legal" element={<Legal />} />
             <Route path="/workshops" element={<Workshops />} />
             <Route path="/workshops/:slug" element={<Workshop />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <FeedbackWidget />
