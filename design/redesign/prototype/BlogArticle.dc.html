@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma Circle – Blog article</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{text-decoration:none;color:inherit}
+.btn{transition:transform .2s ease, box-shadow .2s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,35,33,.10)}
+.card{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(42,35,33,.25)}
+.lnk:hover{color:#B8350A}
+.toc a{display:block;padding:8px 0;color:#5C524D;font-size:15px}
+.toc a:hover{color:#B8350A}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
+</style>
+</helmet>
+<div style="background:{{ground}};color:{{ink}};font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow:hidden">
+<div style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" aria-label="Luma Circle, home" style="display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:400;font-size:26px;letter-spacing:-.01em"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="{{lav}}"/><circle cx="21" cy="17" r="11" fill="{{coral}}" fill-opacity=".92"/></svg>Luma Circle</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500;font-size:15px">
+<a class="lnk" href="Guides.dc.html" style="">Guides</a>
+<a class="lnk" href="Blog.dc.html" style="font-weight:600;text-decoration:underline;text-decoration-color:#FF5C2A;text-underline-offset:8px;text-decoration-thickness:2px">Blog</a>
+<a class="lnk" href="Tools.dc.html" style="">Free tools</a>
+<a class="lnk" href="Main.dc.html">Sign in</a>
+<a class="btn" href="Main.dc.html" style="background:#3B3330;color:{{ground}};padding:12px 22px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">Join free</a>
+</nav>
+</div>
+<div style="max-width:1200px;margin:0 auto;padding:32px 32px 0">
+<a class="lnk" href="Blog.dc.html" style="font-size:15px;font-weight:500;color:#B8350A">← All articles</a>
+<div style="max-width:840px;padding-top:28px">
+<div style="display:inline-block;background:{{ll}};padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#5B2D91;margin-bottom:20px">Case study</div>
+<h1 style="margin:0 0 20px;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,4.6vw,56px);line-height:1.06;letter-spacing:-.02em">How a solo casting director cut client presentations from 4 hours to 15 minutes <em style="color:{{coral}}">(and how to copy the method)</em></h1>
+<div style="display:flex;align-items:center;gap:12px;color:#5C524D;font-size:15px"><span style="width:40px;height:40px;border-radius:50%;background:{{lav}};display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:{{ink}}" aria-hidden="true">M</span><span>By Marie Chauvois · <time datetime="2026-12-15">15 December 2026</time></span></div>
+</div>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:48px 32px 24px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<aside style="flex:0 1 240px;min-width:200px;position:sticky;top:24px;order:2">
+<div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5C524D;margin-bottom:8px">In this guide</div>
+<div class="toc" style="border-top:1px solid rgba(42,35,33,.14)">
+<a href="#problem">The problem</a><a href="#built">What we built</a><a href="#manual">What we left manual</a><a href="#results">The results</a><a href="#copy">Copy the method</a><a href="#why">Why we are sharing this</a>
+</div>
+</aside>
+<article style="flex:1 1 560px;min-width:0;max-width:720px;order:1;font-size:19px;line-height:1.7">
+<p style="margin:0 0 18px">Manon Sassy is an independent casting director in Paris. She casts models for advertising, magazines and fashion shows, and she works alone. About three or four castings a month, each one a project of its own.</p>
+<p style="margin:0 0 18px">Her craft is choosing the right faces. What was eating her time was everything around it.</p>
+<p style="margin:0 0 18px">This is what we changed with her at Elma Lab, what we deliberately left alone, and how you can use the same approach in your own business.</p>
+<h2 id="problem" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">The problem: the presentation after every casting</h2>
+<p style="margin:0 0 18px">Each casting ends with a presentation for the client. Before we worked together, preparing it took her four to five hours: checking links, choosing photos, laying out documents, re-typing details she had already written elsewhere.</p>
+<p style="margin:0 0 18px">On top of that came the emails. Briefs from clients, requests to model agencies, confirmations once the client had decided. Every step meant reading, copying and writing again.</p>
+<p style="margin:0 0 18px">For a solo founder, this is the typical trap. The valuable work, judgement and taste, is a small part of the week. The rest is assembly.</p>
+<h2 id="built" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">What we built</h2>
+<p style="margin:0 0 18px">We started where we always start: by understanding how she actually works, before touching any tool. Then we built a single platform around her process. It does four things:</p>
+<ol style="margin:0 0 18px;padding-left:24px"><li><strong>Drafts the emails to the model agencies</strong> as soon as she enters a client brief.</li><li><strong>Gathers everything for one casting on a single page:</strong> the models she selected, their agencies and their links.</li><li><strong>Generates the client presentation</strong> from her selection.</li><li><strong>Pre-writes the confirmation email</strong> to the agency once the client has chosen.</li></ol>
+<p style="margin:0 0 18px">Clients do not have to use a form to send a brief. She keeps working the way she always has, and the platform adapts to her.</p>
+<h2 id="manual" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">What we left manual, on purpose</h2>
+<div style="background:{{lavsoft}};border-radius:28px;padding:28px 30px;margin:0 0 18px;font-size:19px"><p style="margin:0">The choice of models stays entirely hers. So does the decision of what to send and when. The platform prepares, she decides. This is the rule we apply in every project: <strong>automate the assembly, never the judgement.</strong></p></div>
+<h2 id="results" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">The results, as she reports them</h2>
+<p style="margin:0 0 18px">These figures were declared by Manon Sassy in September 2026:</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;margin:0 0 18px">
+<div style="flex:1 1 180px;background:{{peach}};border-radius:24px;padding:22px"><div style="font-family:'Fraunces',serif;font-size:34px;line-height:1.1;font-weight:600">15 min</div><div style="font-size:15px;line-height:1.45;margin-top:6px">at most per client presentation, down from four to five hours</div></div>
+<div style="flex:1 1 180px;background:{{lavsoft}};border-radius:24px;padding:22px"><div style="font-family:'Fraunces',serif;font-size:34px;line-height:1.1;font-weight:600">3–4 h</div><div style="font-size:15px;line-height:1.45;margin-top:6px">given back each week, on average</div></div>
+<div style="flex:1 1 180px;background:{{ll}};border-radius:24px;padding:22px"><div style="font-family:'Fraunces',serif;font-size:34px;line-height:1.1;font-weight:600">7 → 3</div><div style="font-size:15px;line-height:1.45;margin-top:6px">mental load of organising castings, out of 10, by her own rating</div></div>
+</div>
+<p style="margin:0 0 18px">These are her numbers, not a promise. Every business is different, and results depend on how much of your week is repetitive.</p>
+<h2 id="copy" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">How to copy the method in your own business</h2>
+<p style="margin:0 0 18px">You do not need a custom platform to start. Here is the approach, in five steps:</p>
+<ol style="margin:0 0 18px;padding-left:24px"><li><strong>Find the “assembly” task.</strong> What do you do after the real work is finished? Reports, presentations, quotes, confirmations. Pick the one that takes the longest.</li><li><strong>Write down what you do, step by step.</strong> Include where you copy information from one place to another. Each copy is a candidate for automation.</li><li><strong>Mark the one step that needs your judgement.</strong> In Manon's case, choosing the models. Keep that step yours.</li><li><strong>Automate the steps before and after it.</strong> The input you gather, the document you produce, the email that follows.</li><li><strong>Review before anything leaves.</strong> Every draft, every document, every email gets a human look before it is sent.</li></ol>
+<p style="margin:0 0 18px">If you want a more detailed walkthrough you can follow on your own, read our <a href="GuideArticle.dc.html" style="color:#B8350A;font-weight:600;text-decoration:underline">step-by-step guide to automating a task with Claude</a>.</p>
+<h2 id="why" style="margin:48px 0 14px;font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.01em;scroll-margin-top:24px">Why we are sharing this</h2>
+<p style="margin:0 0 18px">Luma Circle is a community for women building on their own. Elma Lab, the agency behind this project, works with solo founders and small teams on exactly this kind of problem. Manon's story is a good example of what is possible when one person's process is understood first and automated second.</p>
+<div style="margin:32px 0 0;background:{{peach}};border-radius:28px;padding:28px 30px;font-size:18px"><div style="font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1.2;margin-bottom:8px">Want something similar for your business?</div><p style="margin:0 0 16px">If a task of yours looks like Manon's, Elma Lab offers a free discovery call with no commitment. If it is not the right time, they will tell you honestly.</p><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="btn" href="Tools.dc.html" style="background:#3B3330;color:{{ground}};padding:12px 24px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;font-size:16px">Tell us which tool you need →</a></div></div>
+
+<aside style="margin-top:64px;background:#fff;border:1px solid rgba(42,35,33,.08);border-radius:32px;padding:36px;text-align:center;box-shadow:0 2px 10px rgba(42,35,33,.04)">
+<h2 style="margin:0 0 8px;font-family:'Fraunces',serif;font-weight:600;font-size:28px;line-height:1.15">Your circle is <em style="color:{{coral}}">waiting.</em></h2>
+<p style="margin:0 0 20px;font-size:16px;color:#4A413D">Join Luma Circle free. No application.</p>
+<a class="btn" href="Main.dc.html" style="background:{{coral}};color:{{ink}};padding:14px 30px;border-radius:999px;font-weight:600;font-size:17px;min-height:44px;display:inline-flex;align-items:center">Join free →</a>
+</aside>
+</article>
+</div>
+<div style="height:48px"></div>
+
+<div style="border-top:1px solid rgba(42,35,33,.14);max-width:1200px;margin:0 auto;padding:28px 32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#5C524D">
+<div>© 2026 Luma Circle. All rights reserved.</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><a class="lnk" href="Tools.dc.html">Free tools</a><a class="lnk" href="Guides.dc.html">Guides</a><a class="lnk" href="Blog.dc.html">Blog</a><a class="lnk" href="Guides.dc.html">Privacy &amp; Cookies Policy</a><a class="lnk" href="Guides.dc.html">Legal Notice</a><a class="lnk" href="Guides.dc.html">Site by Elma Lab</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"coral":{"editor":"color","default":"#FF5C2A","options":["#FF5C2A","#E5602B","#7C3AED"],"section":"Colors"},"lav":{"editor":"color","default":"#CCA9EF","section":"Colors"},"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() { return { coral: this.props.coral ?? '#FF5C2A', lav: this.props.lav ?? '#CCA9EF', ink: '#2A2321', ground: '#FAF8F5', ll: '#F2EBFA', peach: '#FFE0D4', lavsoft: '#EADDF8' }; }
+}
+</script>
+</body>
+</html>

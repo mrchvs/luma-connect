@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luma Circle – Guides</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{text-decoration:none;color:inherit}
+.btn{transition:transform .2s ease, box-shadow .2s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,35,33,.10)}
+.card{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(42,35,33,.25)}
+.lnk:hover{color:#B8350A}
+.toc a{display:block;padding:8px 0;color:#5C524D;font-size:15px}
+.toc a:hover{color:#B8350A}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.anim{animation:none!important}}
+</style>
+</helmet>
+<div style="background:{{ground}};color:{{ink}};font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow:hidden">
+<div style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" aria-label="Luma Circle, home" style="display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:400;font-size:26px;letter-spacing:-.01em"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="11" fill="{{lav}}"/><circle cx="21" cy="17" r="11" fill="{{coral}}" fill-opacity=".92"/></svg>Luma Circle</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500;font-size:15px">
+<a class="lnk" href="Guides.dc.html" style="font-weight:600;text-decoration:underline;text-decoration-color:#FF5C2A;text-underline-offset:8px;text-decoration-thickness:2px">Guides</a>
+<a class="lnk" href="Blog.dc.html">Blog</a>
+<a class="lnk" href="Tools.dc.html" style="">Free tools</a>
+<a class="lnk" href="Main.dc.html">Sign in</a>
+<a class="btn" href="Main.dc.html" style="background:#3B3330;color:{{ground}};padding:12px 22px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">Join free</a>
+</nav>
+</div>
+<div style="max-width:1200px;margin:0 auto;padding:56px 32px 24px">
+<div style="display:inline-block;background:{{ll}};padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:24px">Guides</div>
+<h1 style="margin:0 0 20px;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.025em;max-width:880px">Guides for women founders, <em style="color:{{coral}}">to use this week.</em></h1>
+<p style="margin:0;font-size:20px;max-width:600px;color:#4A413D">Practical, step-by-step guides with templates and checklists you can use in your own business this week.</p>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:40px 32px 24px">
+<a href="GuideArticle.dc.html" class="card" style="display:flex;flex-wrap:wrap;background:#fff;border:1px solid rgba(42,35,33,.08);border-radius:40px;overflow:hidden;box-shadow:0 2px 10px rgba(42,35,33,.04)">
+<div style="flex:1 1 360px;min-height:340px;background:{{peach}};position:relative;overflow:hidden">
+<div style="position:absolute;left:12%;top:16%;width:62%;aspect-ratio:1/1;border-radius:50%;background:{{lavsoft}}"></div>
+<div style="position:absolute;right:8%;bottom:8%;width:52%;aspect-ratio:1/1;border-radius:50%;background:#FFB9A0;mix-blend-mode:multiply"></div>
+<div class="anim" style="position:absolute;left:8%;bottom:14%;background:#fff;border-radius:18px;padding:12px 18px;font-family:'Fraunces',serif;font-size:18px;animation:float 6s ease-in-out infinite;box-shadow:0 10px 30px -14px rgba(42,35,33,.3)">Pick one task ✦</div>
+</div>
+<div style="flex:1.3 1 420px;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px">
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span style="background:{{ll}};padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#5B2D91">Latest guide</span></div>
+<h2 style="margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.01em">How to automate a repetitive task in your business with Claude: a step-by-step guide for founders</h2>
+<p style="margin:0;color:#4A413D">A practical guide to pick one repetitive task, brief Claude, build a first version and keep yourself in charge. Includes a copy-and-paste prompt and a checklist.</p>
+<div style="font-size:14px;color:#6B635C">By Marie Chauvois · 15 December 2026</div>
+<span style="color:#B8350A;font-weight:600">Read the guide →</span>
+</div>
+</a>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:32px 32px 24px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5C524D;margin-bottom:16px">On their way</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 400px;background:{{lavsoft}};border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:12px"><span style="align-self:flex-start;background:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600">Coming soon</span><h3 style="margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:26px;line-height:1.2">How to chase an unpaid invoice without feeling awkward (with 3 email templates)</h3><p style="margin:0;color:#4A413D">A simple reminder schedule and three copy-and-paste emails to get unpaid invoices paid, politely.</p></div>
+</div>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:72px 32px 96px">
+<div style="background:#3B3330;color:{{ground}};border-radius:40px;padding:clamp(28px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 360px"><h2 style="margin:0 0 8px;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.1">Build it with women who get it.</h2><p style="margin:0;opacity:.85">Join Luma Circle free. No application.</p></div>
+<a class="btn" href="Main.dc.html" style="background:{{coral}};color:{{ink}};padding:16px 30px;border-radius:999px;font-weight:600;font-size:17px;min-height:44px;display:inline-flex;align-items:center">Join free →</a>
+</div>
+</div>
+
+<div style="border-top:1px solid rgba(42,35,33,.14);max-width:1200px;margin:0 auto;padding:28px 32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#5C524D">
+<div>© 2026 Luma Circle. All rights reserved.</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><a class="lnk" href="Tools.dc.html">Free tools</a><a class="lnk" href="Guides.dc.html">Guides</a><a class="lnk" href="Blog.dc.html">Blog</a><a class="lnk" href="Guides.dc.html">Privacy &amp; Cookies Policy</a><a class="lnk" href="Guides.dc.html">Legal Notice</a><a class="lnk" href="Guides.dc.html">Site by Elma Lab</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"coral":{"editor":"color","default":"#FF5C2A","options":["#FF5C2A","#E5602B","#7C3AED"],"section":"Colors"},"lav":{"editor":"color","default":"#CCA9EF","section":"Colors"},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() { return { coral: this.props.coral ?? '#FF5C2A', lav: this.props.lav ?? '#CCA9EF', ink: '#2A2321', ground: '#FAF8F5', ll: '#F2EBFA', peach: '#FFE0D4', lavsoft: '#EADDF8' }; }
+}
+</script>
+</body>
+</html>
