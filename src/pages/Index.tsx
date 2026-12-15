@@ -79,11 +79,17 @@ export default function Index() {
       <header className="border-b border-border/50 bg-background/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container flex items-center justify-between h-16 px-4">
           <Link to="/"><Logo size="sm" /></Link>
-          {!loading && (
-            user
-              ? <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>Go to Dashboard</Button>
-              : <Button variant="ghost" size="sm" onClick={() => navigate("/auth")}>Sign in</Button>
-          )}
+          <div className="flex items-center gap-1 sm:gap-3">
+            <nav aria-label="Main" className="flex items-center gap-3 sm:gap-5 text-sm">
+              <Link to="/blog" className="text-foreground/80 hover:text-primary transition-colors">Blog</Link>
+              <Link to="/tools" className="text-foreground/80 hover:text-primary transition-colors">Free tools</Link>
+            </nav>
+            {!loading && (
+              user
+                ? <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")}>Go to Dashboard</Button>
+                : <Button variant="ghost" size="sm" onClick={() => navigate("/auth")}>Sign in</Button>
+            )}
+          </div>
         </div>
       </header>
 
