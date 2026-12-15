@@ -7,7 +7,7 @@ const SITE = "https://www.lumacircle.co";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Public pages worth listing in the sitemap (app pages behind login are left out).
-const STATIC_PAGES = ["/", "/momentum", "/workshops", "/blog"];
+const STATIC_PAGES = ["/", "/momentum", "/workshops", "/tools", "/blog"];
 
 function loadPosts(root: string): BlogPost[] {
   const dir = path.join(root, "src/content/blog");
@@ -79,6 +79,19 @@ export function blogPrerender(): Plugin {
           }),
         );
       }
+
+      write(
+        "tools",
+        render(template, {
+          title: "Free automation tools for women-led businesses | Luma Circle",
+          description: "Simple automation tools that take repetitive admin off your plate, free for women-led businesses. Tell us which one you need first. Built by Elma Lab.",
+          url: `${SITE}/tools`,
+          lang: "en",
+          type: "website",
+          jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: "Free automation tools for women-led businesses", url: `${SITE}/tools` },
+          body: "<h1>Less admin, more of the work you started your business for.</h1><p>Simple automation tools for women-led businesses, free, built by Elma Lab.</p>",
+        }),
+      );
 
       for (const p of posts) {
         const url = `${SITE}/blog/${p.slug}`;

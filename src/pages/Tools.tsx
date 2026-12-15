@@ -1,0 +1,134 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { BlogLayout, BLOG_DISPLAY } from "@/components/BlogLayout";
+import { useSeo } from "@/lib/seo";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// The tools are not built yet: this page measures demand. The chosen tool is
+// stored in the lead's `source` so we know which one to build first.
+const TOOLS = [
+  { id: "quote_builder", name: "Quote builder", text: "A customer request comes in, a clean quote is ready to review and send." },
+  { id: "inbox_sorter", name: "Inbox sorter", text: "Incoming emails sorted by type and urgency, with a draft reply waiting for you." },
+  { id: "payment_reminders", name: "Payment reminders", text: "Overdue invoices followed up politely and on time, without you chasing." },
+  { id: "booking_reminders", name: "Booking & reminders", text: "Appointments, suppliers and client reminders handled in one place." },
+];
+
+const TITLE = "Free automation tools for women-led businesses | Luma Circle";
+const DESCRIPTION =
+  "Simple automation tools that take repetitive admin off your plate, free for women-led businesses. Tell us which one you need first. Built by Elma Lab.";
+
+export default function Tools() {
+  useSeo({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: "/tools",
+    lang: "en",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: TITLE,
+      description: DESCRIPTION,
+      url: "https://www.lumacircle.co/tools",
+      publisher: { "@type": "Organization", name: "Luma Circle", url: "https://www.lumacircle.co" },
+    },
+  });
+
+  const [picked, setPicked] = useState<string[]>([]);
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (picked.length === 0) { setStatus("error"); setError("Pick at least one tool."); return; }
+    if (!EMAIL_RE.test(email.trim())) { setStatus("error"); setError("Please enter a valid email address."); return; }
+    setStatus("submitting"); setError("");
+    const { error: fnError } = await supabase.functions.invoke("capture-applicant", {
+      body: { email: email.trim().toLowerCase(), source: `tools_${picked.join("+")}` },
+    });
+    if (fnError) { setStatus("error"); setError("Something went wrong. Please try again."); return; }
+    setStatus("success");
+  };
+
+  return (
+    <BlogLayout>
+      <main style={{ maxWidth: 820, margin: "0 auto", padding: "24px 28px 80px" }}>
+        <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#E5602B", margin: "0 0 12px" }}>
+          Free for women-led businesses
+        </p>
+        <h1 style={{ fontFamily: BLOG_DISPLAY, fontSize: 44, fontWeight: 500, color: "#2A241F", margin: "0 0 14px", lineHeight: 1.1 }}>
+          Less admin, more of the work you started your business for.
+        </h1>
+        <p style={{ fontSize: 18, color: "#4A4440", margin: "0 0 36px", maxWidth: 620, lineHeight: 1.6 }}>
+          We are building simple automation tools for women running small businesses, and offering them for free. Tell us which one would give you your week back, and we will build that one first.
+        </p>
+
+        {status === "success" ? (
+          <div style={{ background: "#fff", borderRadius: 20, padding: "32px 28px" }}>
+            <h2 style={{ fontFamily: BLOG_DISPLAY, fontSize: 26, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>You're on the list.</h2>
+            <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.6, margin: 0 }}>
+              We will email you as soon as the first tool is ready to try. In the meantime, <Link to="/" style={{ color: "#E5602B" }}>join the Luma Circle community</Link>.
+            </p>
+          </div>
+        ) : (
+          <form onSubmit={submit}>
+            <h2 style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#7C3AED", margin: "0 0 14px" }}>
+              Which would help you most? Pick one or more
+            </h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, marginBottom: 28 }}>
+              {TOOLS.map((t) => {
+                const on = picked.includes(t.id);
+                return (
+                  <button
+                    type="button"
+                    key={t.id}
+                    onClick={() => toggle(t.id)}
+                    aria-pressed={on}
+                    style={{
+                      textAlign: "left", cursor: "pointer", background: "#fff", borderRadius: 18, padding: "20px 22px",
+                      border: on ? "2px solid #E5602B" : "2px solid transparent", boxShadow: "0 18px 50px -28px rgba(40,30,20,0.18)",
+                    }}
+                  >
+                    <div style={{ fontFamily: BLOG_DISPLAY, fontSize: 20, fontWeight: 500, color: "#2A241F", marginBottom: 6 }}>{t.name}</div>
+                    <div style={{ fontSize: 14.5, color: "#4A4440", lineHeight: 1.5 }}>{t.text}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <label htmlFor="tools-email" style={{ fontSize: 14, color: "#2A241F", fontWeight: 500, display: "block", marginBottom: 8 }}>
+              Where should we tell you when it is ready?
+            </label>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <input
+                id="tools-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbusiness.com" autoComplete="email"
+                style={{ flex: "1 1 260px", border: "none", outline: "none", background: "#fff", borderRadius: 999, padding: "14px 20px", fontSize: 15, color: "#2A241F" }}
+              />
+              <button
+                type="submit" disabled={status === "submitting"}
+                style={{ background: "#E5602B", color: "#fff", border: "none", borderRadius: 999, padding: "14px 28px", fontSize: 15, fontWeight: 500, cursor: "pointer" }}
+              >
+                {status === "submitting" ? "Sending…" : "Get early access"}
+              </button>
+            </div>
+            {status === "error" && <p role="alert" style={{ color: "#B42318", fontSize: 14, margin: "10px 0 0" }}>{error}</p>}
+            <p style={{ fontSize: 13, color: "#6B635C", margin: "12px 0 0" }}>
+              Free. No spam. See our <Link to="/privacy" style={{ color: "inherit" }}>privacy policy</Link>.
+            </p>
+          </form>
+        )}
+
+        <section style={{ marginTop: 56, borderTop: "1px solid rgba(42,36,31,.15)", paddingTop: 28 }}>
+          <h2 style={{ fontFamily: BLOG_DISPLAY, fontSize: 24, fontWeight: 500, color: "#2A241F", margin: "0 0 8px" }}>Built by Elma Lab</h2>
+          <p style={{ fontSize: 16, color: "#4A4440", lineHeight: 1.7, margin: 0, maxWidth: 640 }}>
+            These tools are developed by <a href="https://elma-lab.co/en" target="_blank" rel="noopener" style={{ color: "#E5602B" }}>Elma Lab</a>, an automation and AI agency for small businesses, founded by the same team behind Luma Circle. Every tool keeps a person in charge: nothing is sent without your approval.
+          </p>
+        </section>
+      </main>
+    </BlogLayout>
+  );
+}
