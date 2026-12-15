@@ -10,6 +10,7 @@ export interface Guide {
   lang: string;
   draft: boolean;
   image?: string;
+  related: string[]; // optional slugs to show under "Read next"
   html: string;
 }
 
@@ -41,10 +42,22 @@ export function parseGuide(raw: string, fileName: string): Guide {
     lang: meta.lang || "en",
     draft: meta.draft === "true",
     image: meta.image || undefined,
+    related: (meta.related || "").split(",").map((x) => x.trim()).filter(Boolean),
     html: marked.parse(markdown, { async: false }) as string,
   };
 }
 
 export function sortGuides(posts: Guide[]): Guide[] {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Entries to suggest after `current`: its `related` slugs first, then the newest others. */
+export function relatedEntries(all: Guide[], current: Guide, limit = 3): Guide[] {
+  const others = all.filter((g) => g.slug !== current.slug);
+  const picked = current.related.map((slug) => others.find((g) => g.slug === slug)).filter((g): g is Guide => !!g);
+  for (const g of others) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(g)) picked.push(g);
+  }
+  return picked.slice(0, limit);
 }

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { parseGuide, sortGuides, type Guide } from "../src/lib/guide-parse";
+import { parseGuide, sortGuides, relatedEntries, type Guide } from "../src/lib/guide-parse";
 import { SECTIONS, type SectionKey } from "../src/lib/sections";
 
 const SITE = "https://www.lumacircle.co";
@@ -19,6 +19,13 @@ function loadPosts(root: string, section: SectionKey): Guide[] {
     .map((f) => parseGuide(fs.readFileSync(path.join(dir, f), "utf8"), f))
     .filter((p) => !p.draft);
   return sortGuides(posts);
+}
+
+function readNext(all: Guide[], current: Guide, base: string): string {
+  const next = relatedEntries(all, current);
+  if (next.length === 0) return "";
+  const items = next.map((n) => `<li><a href="${base}/${n.slug}">${esc(n.title)}</a></li>`).join("");
+  return `<nav aria-label="Read next"><h2>Read next</h2><ul>${items}</ul></nav>`;
 }
 
 /** Swaps the SEO tags of the built index.html and puts real content in #root. */
@@ -108,7 +115,7 @@ export function guidesPrerender(): Plugin {
                 publisher: { "@type": "Organization", name: "Luma Circle", url: SITE },
                 mainEntityOfPage: url,
               },
-              body: `<article><h1>${esc(p.title)}</h1>${p.html}</article>`,
+              body: `<article><h1>${esc(p.title)}</h1>${p.html}</article>${readNext(posts, p, cfg.path)}`,
             }),
           );
           sitemap.push({ loc: url, lastmod: p.updated ?? p.date });

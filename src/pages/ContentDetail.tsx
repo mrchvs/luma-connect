@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { GuidesLayout, formatDate } from "@/components/GuidesLayout";
-import { getEntry, SITE_URL } from "@/lib/content";
+import { CONTENT, getEntry, SITE_URL } from "@/lib/content";
+import { relatedEntries } from "@/lib/guide-parse";
 import { SECTIONS, type SectionKey } from "@/lib/sections";
 import { useSeo } from "@/lib/seo";
 import NotFound from "./NotFound";
@@ -57,6 +58,7 @@ export default function ContentDetail({ section }: { section: SectionKey }) {
   const { slug } = useParams<{ slug: string }>();
   const post = getEntry(section, slug);
   const body = useMemo(() => (post ? withToc(post.html) : null), [post]);
+  const next = useMemo(() => (post ? relatedEntries(CONTENT[section], post) : []), [post, section]);
 
   useSeo({
     title: post ? `${post.title} | Luma Circle` : "Not found | Luma Circle",
@@ -119,6 +121,25 @@ export default function ContentDetail({ section }: { section: SectionKey }) {
 
           <div className="min-w-0 max-w-[720px] flex-1">
             <div className="guide-prose" dangerouslySetInnerHTML={{ __html: body.html }} />
+
+            {next.length > 0 && (
+              <nav aria-label="Read next" className="mt-16">
+                <p className="lc-eyebrow mb-3">Read next</p>
+                <ul className="m-0 grid list-none gap-3.5 p-0">
+                  {next.map((n) => (
+                    <li key={n.slug}>
+                      <Link
+                        to={`${cfg.path}/${n.slug}`}
+                        className="lc-focus block rounded-[20px] border border-luma-ink/10 bg-white px-6 py-5 no-underline shadow-lc transition-colors hover:border-primary"
+                      >
+                        <span lang={n.lang} className="lc-display mb-1 block text-[20px] leading-[1.25]">{n.title}</span>
+                        <span lang={n.lang} className="block text-[15px] leading-[1.5] text-luma-body">{n.description}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
 
             <aside className="mt-16 rounded-[32px] border border-luma-ink/10 bg-white p-9 text-center shadow-lc">
               <h2 lang="en" className="lc-display mb-2 text-[28px] leading-[1.15]">Build with a circle of women who get it</h2>
