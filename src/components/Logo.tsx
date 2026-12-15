@@ -5,21 +5,22 @@ interface LogoProps {
   size?: "sm" | "md" | "lg";
 }
 
-// Wordmark heights (px); width: auto preserves aspect ratio.
-const HEIGHTS: Record<NonNullable<LogoProps["size"]>, number> = {
-  sm: 22,
-  md: 28,
-  lg: 40,
+// Circle mark size and text size (px) per variant.
+const SIZES: Record<NonNullable<LogoProps["size"]>, { mark: number; text: number }> = {
+  sm: { mark: 26, text: 20 },
+  md: { mark: 34, text: 26 },
+  lg: { mark: 44, text: 34 },
 };
 
 export function Logo({ className, size = "md" }: LogoProps) {
+  const { mark, text } = SIZES[size];
   return (
-    <div className={cn("flex items-center", className)}>
-      <img
-        src="/lumacircle-wordmark.png"
-        alt="lumacircle"
-        style={{ height: HEIGHTS[size], width: "auto", display: "block" }}
-      />
+    <div className={cn("flex items-center gap-2.5 font-display font-normal tracking-[-0.01em]", className)} style={{ fontSize: text, lineHeight: 1 }}>
+      <svg width={mark} height={mark} viewBox="0 0 34 34" aria-hidden="true" className="shrink-0">
+        <circle cx="13" cy="17" r="11" fill="hsl(var(--luma-lavender))" />
+        <circle cx="21" cy="17" r="11" fill="hsl(var(--luma-coral))" fillOpacity=".92" />
+      </svg>
+      <span>Luma Circle</span>
     </div>
   );
 }
