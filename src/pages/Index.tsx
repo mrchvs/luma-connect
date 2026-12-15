@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/integrations/supabase/client";
+import { CONTENT } from "@/lib/content";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -82,6 +83,7 @@ export default function Index() {
           <div className="flex items-center gap-1 sm:gap-3">
             <nav aria-label="Main" className="flex items-center gap-3 sm:gap-5 text-sm">
               <Link to="/guides" className="text-foreground/80 hover:text-primary transition-colors">Guides</Link>
+              {CONTENT.blog.length > 0 && <Link to="/blog" className="text-foreground/80 hover:text-primary transition-colors">Blog</Link>}
               <Link to="/tools" className="text-foreground/80 hover:text-primary transition-colors">Free tools</Link>
             </nav>
             {!loading && (
@@ -362,6 +364,11 @@ export default function Index() {
           <Link to="/guides" className="text-xs text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
             Guides
           </Link>
+          {CONTENT.blog.length > 0 && (
+            <Link to="/blog" className="text-xs text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
+              Blog
+            </Link>
+          )}
           <Link to="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">
             Privacy &amp; Cookies Policy
           </Link>

@@ -2,15 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
 import { parseGuide, sortGuides, type Guide } from "../src/lib/guide-parse";
+import { SECTIONS, type SectionKey } from "../src/lib/sections";
 
 const SITE = "https://www.lumacircle.co";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Public pages worth listing in the sitemap (app pages behind login are left out).
-const STATIC_PAGES = ["/", "/momentum", "/workshops", "/tools", "/guides"];
+const STATIC_PAGES = ["/", "/momentum", "/workshops", "/tools"];
 
-function loadPosts(root: string): Guide[] {
-  const dir = path.join(root, "src/content/guides");
+function loadPosts(root: string, section: SectionKey): Guide[] {
+  const dir = path.join(root, "src/content", section);
   if (!fs.existsSync(dir)) return [];
   const posts = fs
     .readdirSync(dir)
@@ -54,30 +55,64 @@ export function guidesPrerender(): Plugin {
       const indexPath = path.join(outDir, "index.html");
       if (!fs.existsSync(indexPath)) return;
       const template = fs.readFileSync(indexPath, "utf8");
-      const posts = loadPosts(root);
-
       const write = (rel: string, html: string) => {
         const file = path.join(outDir, rel, "index.html");
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, html);
       };
 
-      if (posts.length > 0) {
+      const sitemap: { loc: string; lastmod?: string }[] = STATIC_PAGES.map((u) => ({ loc: `${SITE}${u}` }));
+
+      for (const key of Object.keys(SECTIONS) as SectionKey[]) {
+        const cfg = SECTIONS[key];
+        const posts = loadPosts(root, key);
+        if (posts.length === 0) continue; // empty sections stay out of the build and the sitemap
+
         const list = posts
-          .map((p) => `<li><a href="/guides/${p.slug}">${esc(p.title)}</a><p>${esc(p.description)}</p></li>`)
+          .map((p) => `<li><a href="${cfg.path}/${p.slug}">${esc(p.title)}</a><p>${esc(p.description)}</p></li>`)
           .join("");
         write(
-          "guides",
+          cfg.path.slice(1),
           render(template, {
-            title: "Guides for women founders | Luma Circle",
-            description: "Practical, step-by-step guides for women founders: templates, checklists and simple systems you can use in your own business this week.",
-            url: `${SITE}/guides`,
+            title: cfg.listTitle,
+            description: cfg.listDescription,
+            url: `${SITE}${cfg.path}`,
             lang: "en",
             type: "website",
-            jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Luma Circle Guides", url: `${SITE}/guides` },
-            body: `<h1>Guides for women founders</h1><ul>${list}</ul>`,
+            jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: cfg.collectionName, url: `${SITE}${cfg.path}` },
+            body: `<h1>${esc(cfg.h1)}</h1><ul>${list}</ul>`,
           }),
         );
+        sitemap.push({ loc: `${SITE}${cfg.path}` });
+
+        for (const p of posts) {
+          const url = `${SITE}${cfg.path}/${p.slug}`;
+          write(
+            `${cfg.path.slice(1)}/${p.slug}`,
+            render(template, {
+              title: `${p.title} | Luma Circle`,
+              description: p.description,
+              url,
+              lang: p.lang,
+              type: "article",
+              image: p.image,
+              jsonLd: {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: p.title,
+                description: p.description,
+                datePublished: p.date,
+                dateModified: p.updated ?? p.date,
+                inLanguage: p.lang,
+                author: { "@type": "Person", name: p.author },
+                publisher: { "@type": "Organization", name: "Luma Circle", url: SITE },
+                mainEntityOfPage: url,
+              },
+              body: `<article><h1>${esc(p.title)}</h1>${p.html}</article>`,
+            }),
+          );
+          sitemap.push({ loc: url, lastmod: p.updated ?? p.date });
+        }
       }
 
       write(
@@ -93,41 +128,9 @@ export function guidesPrerender(): Plugin {
         }),
       );
 
-      for (const p of posts) {
-        const url = `${SITE}/guides/${p.slug}`;
-        write(
-          `guides/${p.slug}`,
-          render(template, {
-            title: `${p.title} | Luma Circle`,
-            description: p.description,
-            url,
-            lang: p.lang,
-            type: "article",
-            image: p.image,
-            jsonLd: {
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: p.title,
-              description: p.description,
-              datePublished: p.date,
-              dateModified: p.updated ?? p.date,
-              inLanguage: p.lang,
-              author: { "@type": "Person", name: p.author },
-              publisher: { "@type": "Organization", name: "Luma Circle", url: SITE },
-              mainEntityOfPage: url,
-            },
-            body: `<article><h1>${esc(p.title)}</h1>${p.html}</article>`,
-          }),
-        );
-      }
-
-      const urls = [
-        ...STATIC_PAGES.filter((u) => u !== "/guides" || posts.length > 0).map((u) => ({ loc: `${SITE}${u === "/" ? "/" : u}` })),
-        ...posts.map((p) => ({ loc: `${SITE}/guides/${p.slug}`, lastmod: p.updated ?? p.date })),
-      ];
       const xml =
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        urls.map((u) => `  <url><loc>${u.loc}</loc>${"lastmod" in u && u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`).join("\n") +
+        sitemap.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`).join("\n") +
         `\n</urlset>\n`;
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), xml);
     },

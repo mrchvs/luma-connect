@@ -1,17 +1,19 @@
 import { Link, useParams } from "react-router-dom";
 import { GuidesLayout, GUIDES_DISPLAY, formatDate } from "@/components/GuidesLayout";
-import { getGuide, SITE_URL } from "@/lib/guides";
+import { getEntry, SITE_URL } from "@/lib/content";
+import { SECTIONS, type SectionKey } from "@/lib/sections";
 import { useSeo } from "@/lib/seo";
 import NotFound from "./NotFound";
 
-export default function GuideDetail() {
+export default function ContentDetail({ section }: { section: SectionKey }) {
+  const cfg = SECTIONS[section];
   const { slug } = useParams<{ slug: string }>();
-  const post = getGuide(slug);
+  const post = getEntry(section, slug);
 
   useSeo({
     title: post ? `${post.title} | Luma Circle` : "Not found | Luma Circle",
     description: post?.description ?? "",
-    path: `/guides/${slug ?? ""}`,
+    path: `${cfg.path}/${slug ?? ""}`,
     lang: post?.lang,
     type: "article",
     noindex: !post || post.draft,
@@ -26,7 +28,7 @@ export default function GuideDetail() {
       inLanguage: post.lang,
       author: { "@type": "Person", name: post.author },
       publisher: { "@type": "Organization", name: "Luma Circle", url: SITE_URL },
-      mainEntityOfPage: `${SITE_URL}/guides/${post.slug}`,
+      mainEntityOfPage: `${SITE_URL}${cfg.path}/${post.slug}`,
     },
   });
 
@@ -35,7 +37,7 @@ export default function GuideDetail() {
   return (
     <GuidesLayout>
       <article lang={post.lang} style={{ maxWidth: 720, margin: "0 auto", padding: "24px 28px 60px" }}>
-        <Link to="/guides" style={{ color: "#E5602B", fontSize: 14, textDecoration: "none" }}>← All guides</Link>
+        <Link to={cfg.path} style={{ color: "#E5602B", fontSize: 14, textDecoration: "none" }}>{cfg.back}</Link>
         <h1 style={{ fontFamily: GUIDES_DISPLAY, fontSize: 42, fontWeight: 500, color: "#2A241F", margin: "16px 0 12px", lineHeight: 1.15 }}>
           {post.title}
         </h1>
