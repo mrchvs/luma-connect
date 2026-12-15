@@ -4,7 +4,6 @@ description: "Collect the right information, structure a clear quote, send it fa
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
-draft: true
 ---
 
 A request comes in. You think about it, you open a blank document, and you spend an hour working out how to describe what you do and what it costs. Then the client takes a week to reply, or does not reply at all.
