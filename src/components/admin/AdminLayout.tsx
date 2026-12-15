@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Home, Users, MessageCircle, Target, BookOpen, Mail, MessageSquare,
-  Settings, ArrowLeft, Search, Megaphone, LucideIcon,
+  Settings, ArrowLeft, Search, Megaphone, Wrench, LucideIcon,
 } from "lucide-react";
 
 // Lets any admin page open the global search / announce composer (e.g. Home quick actions).
@@ -58,6 +58,7 @@ const GROUPS: { label: string | null; items: NavItem[] }[] = [
     items: [
       { key: "resources", label: "Resources", icon: BookOpen },
       { key: "leads", label: "Leads", icon: Mail },
+      { key: "tool-requests", label: "Tool requests", icon: Wrench },
       { key: "feedback", label: "Feedback", icon: MessageSquare, badgeKey: "feedback" },
     ],
   },
