@@ -4,12 +4,11 @@ description: "A simple reminder schedule and three copy-and-paste emails to get 
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
-draft: true
 ---
 
 You did the work. You sent the invoice. The due date came and went, and nothing happened.
 
-Most founders I know respond to this in one of two ways. They send a stiff email three weeks late, or they say nothing and hope. Both cost you money, and the second one costs you sleep as well.
+Many founders respond to this in one of two ways. They send a stiff email three weeks late, or they say nothing and hope. Both cost you money, and the second one costs you sleep as well.
 
 Chasing an invoice is not rude. It is a normal part of running a business, and most late payments are not a sign of bad faith. The invoice got buried, the person who approves payments was on leave, or it simply slipped. A clear, friendly reminder fixes most of it.
 
