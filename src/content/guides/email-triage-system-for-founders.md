@@ -4,7 +4,6 @@ description: "A step-by-step system to sort your email in minutes a day: five ca
 date: 2026-12-15
 author: Marie Chauvois
 lang: en
-draft: true
 ---
 
 If you run a business on your own, your inbox is also your reception desk, your sales pipeline, your accounts department and your customer service. Every message is waiting for a decision, and most of them are not the one you should be making right now.
